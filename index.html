@@ -6,15 +6,14 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111416" media="(prefers-color-scheme: dark)">
-<title>Jorge | Finance BI &amp; GTM Analytics</title>
+<title>Jorge Antunez | Finance BI &amp; GTM Analytics</title>
 <meta name="description" content="Finance BI Director focused on pricing strategy, GTM analytics, and technical execution. Atlanta, GA.">
-<meta property="og:title" content="Jorge | Finance BI &amp; GTM Analytics">
+<meta property="og:title" content="Jorge Antunez | Finance BI &amp; GTM Analytics">
 <meta property="og:description" content="Financial rigor, GTM analytics, and technical execution.">
 <meta property="og:url" content="https://jorgeantunez.github.io/">
 <meta property="og:type" content="website">
-<!-- PLACEHOLDER: add a 1200x627 PNG or JPG named og-image.png to the repo root (LinkedIn needs an absolute URL). -->
 <meta property="og:image" content="https://jorgeantunez.github.io/og-image.png">
-<meta property="og:image:alt" content="[describe the share image here]">
+<meta property="og:image:alt" content="Jorge Antunez, Finance BI Director in Atlanta, GA: Finance BI, GTM analytics and pricing strategy">
 <link rel="canonical" href="https://jorgeantunez.github.io/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
 <style>
@@ -25,6 +24,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .wrap{max-width:920px;margin:0 auto;padding:0 24px}
 nav{display:flex;gap:4px;justify-content:flex-end;padding:8px 0;margin:0 -10px;font-size:14px}
+nav .brand{margin-right:auto;color:var(--ink);font-weight:700}
 nav a{display:inline-block;padding:12px 10px;color:var(--mute);text-decoration:none;border-radius:6px}nav a:hover{color:var(--accent)}
 header.hero{padding:56px 0 48px}
 .eyebrow{color:var(--accent);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
@@ -49,11 +49,12 @@ h2{font:700 28px/1.2 Georgia,serif;margin:0 0 24px}
 .tl li:last-child{border:0}
 .when{color:var(--mute);font-size:14px}
 .tl b{display:block}
+.tl .co{display:block;color:var(--accent);font-size:14px;font-weight:600;margin-bottom:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:6px 14px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:14px}
 footer{padding:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer a{color:var(--accent)}
-@media(max-width:600px){.tl li{grid-template-columns:1fr;gap:2px}nav{justify-content:flex-start;flex-wrap:wrap}}
+@media(max-width:600px){.tl li{grid-template-columns:1fr;gap:2px}nav{justify-content:flex-start;flex-wrap:wrap}nav .brand{flex-basis:100%;padding-bottom:4px}}
 /* Accessibility */
 a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 main:focus{outline:none}
@@ -64,16 +65,18 @@ main:focus{outline:none}
 .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 .case{border-style:dashed}
 .draft{display:inline-block;margin-bottom:10px;padding:2px 10px;border:1px dashed var(--mute);border-radius:999px;color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.case .ctx{margin:4px 0 0;font-size:14px}
-.case h4{margin:18px 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
-.case h4+p{margin:0}
+#cases .ctx{margin:4px 0 0;font-size:14px}
+#cases h4{margin:18px 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+#cases h4+p{margin:0}
 /* Print */
 @media print{
   :root{--bg:#fff;--card:#fff;--ink:#000;--mute:#333;--line:#bbb;--accent:#000;--accent-ink:#000}
   @page{margin:16mm}
   body{font-size:11pt;line-height:1.45}
   .wrap{max-width:none;padding:0 2px}
-  nav,.hero .btns,.skip{display:none}
+  .hero .btns,.skip,nav a:not(.brand){display:none}
+  nav{margin:0;padding:0 0 6pt}
+  nav .brand{padding:0;font-size:18pt}
   header.hero{padding:0 0 12pt}
   h1{font-size:26pt}
   .lede{font-size:13pt}
@@ -95,7 +98,7 @@ main:focus{outline:none}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
-<nav aria-label="Primary"><a href="#impact">Impact</a><a href="#work">Selected work</a><a href="#cases">Case studies</a><a href="#path">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Primary"><a class="brand" href="#main">Jorge Antunez</a><a href="#impact">Impact</a><a href="#work">Selected work</a><a href="#cases">Case studies</a><a href="#path">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
 
 <main id="main" tabindex="-1">
 <header class="hero">
@@ -131,45 +134,43 @@ main:focus{outline:none}
   </div>
 </section>
 
-<!-- Case studies: placeholder cards. Replace every [bracketed] item, then delete the "Placeholder" badge and the "case" class's dashed border if you like. -->
+<!-- Case studies: drafted from the 2026 résumé. The pricing card still needs a result; remove its "Placeholder" badge once it has one. -->
 <section id="cases">
   <h2>Case studies</h2>
   <div class="cases">
     <article class="card case">
       <span class="draft">Placeholder</span>
       <div class="tag">Pricing strategy</div>
-      <h3>Pricing model</h3>
-      <p class="ctx">[Company · year · your role]</p>
+      <h3>Four-dimensional pricing model</h3>
+      <p class="ctx">Equifax · Finance BI Director</p>
       <h4>Problem</h4>
-      <p>[What business problem did this solve? Who was affected, and what was at stake?]</p>
+      <p>Pricing decisions needed to reflect where margin is actually earned, deal by deal.</p>
       <h4>Approach</h4>
-      <p>[What you built or changed: data sources, method, tools, and who you worked with.]</p>
+      <p>A pricing GTM framework that evaluates every deal across four dimensions: use case, reseller, product, and vertical.</p>
       <h4>Result</h4>
       <p>[add result here]</p>
     </article>
-    <article class="card case">
-      <span class="draft">Placeholder</span>
+    <article class="card">
       <div class="tag">Forecasting</div>
-      <h3>Forecast benchmarking</h3>
-      <p class="ctx">[Company · year · your role]</p>
+      <h3>Weekly forecast benchmarking</h3>
+      <p class="ctx">Equifax · 2025–present · Finance BI Director</p>
       <h4>Problem</h4>
-      <p>[What business problem did this solve? Who was affected, and what was at stake?]</p>
+      <p>Finance and GTM leadership needed a weekly forecast they could trust, and a way to learn from every miss.</p>
       <h4>Approach</h4>
-      <p>[What you built or changed: data sources, method, tools, and who you worked with.]</p>
+      <p>AI-driven forecast benchmarks every week, with post-mortems against actuals, reviewed in a weekly forecasting meeting I run with finance and GTM leadership. It builds on an ML revenue forecasting model I built earlier in Vertex AI.</p>
       <h4>Result</h4>
-      <p>[add result here]</p>
+      <p>Forecast accuracy improved by 12%.</p>
     </article>
-    <article class="card case">
-      <span class="draft">Placeholder</span>
+    <article class="card">
       <div class="tag">Data architecture</div>
       <h3>Customer 360 semantic layer</h3>
-      <p class="ctx">[Company · year · your role]</p>
+      <p class="ctx">Equifax · 2025–present · Finance BI Director</p>
       <h4>Problem</h4>
-      <p>[What business problem did this solve? Who was affected, and what was at stake?]</p>
+      <p>Operational, Salesforce, and billing data lived in separate systems, so there was no single trusted view of each customer.</p>
       <h4>Approach</h4>
-      <p>[What you built or changed: data sources, method, tools, and who you worked with.]</p>
+      <p>Custom BigQuery SQL joining operational systems, Salesforce, and billing data into one semantic layer. It feeds seller dashboards and weekly AI-generated recommendations.</p>
       <h4>Result</h4>
-      <p>[add result here]</p>
+      <p>Used directly by 1,500 sellers.</p>
     </article>
   </div>
 </section>
@@ -177,18 +178,19 @@ main:focus{outline:none}
 <section id="path">
   <h2>Experience</h2>
   <ul class="tl">
-    <li><span class="when">Equifax</span><div><b>Finance BI Director</b>Pricing GTM strategy, forecasting, and BI for Finance. Earlier BI roles at Equifax: Lead and Specialist.</div></li>
-    <li><span class="when">Google Cloud</span><div><b>GTM Strategy &amp; Analytics (L4)</b>Insights &amp; Scale team within Cloud GTM.</div></li>
-    <li><span class="when">The Home Depot</span><div><b>Senior Financial Analyst</b></div></li>
-    <li><span class="when">IQVIA</span><div><b>Data analytics</b></div></li>
-    <li><span class="when">Education</span><div><b>BS, Neuroscience</b>Vanderbilt University</div></li>
+    <li><span class="when">Jul 2025 – Present</span><div><b>Finance BI Director, Strategic Finance &amp; Analytics</b><span class="co">Equifax</span>Runs the weekly forecasting meeting with finance and GTM leadership. Builds the customer 360 semantic layer, unit economics models, and agentic workflows for finance leadership.</div></li>
+    <li><span class="when">May 2024 – Jul 2025</span><div><b>Insights &amp; Scale Analytical Lead, Cloud GTM Strategy &amp; Operations</b><span class="co">Google</span>Territory redesign, Cloud AI compensation and sales-play redesign, workforce and capacity planning, and forecast support for Cloud GTM leadership.</div></li>
+    <li><span class="when">Jun 2021 – May 2024</span><div><b>Finance BI Specialist (promoted from Finance BI Lead)</b><span class="co">Equifax</span>Predictive billing analytics, ML revenue forecasting in Vertex AI, and pricing-to-contract validation. Recognized with Equifax’s 2024 CFO Award.</div></li>
+    <li><span class="when">Nov 2019 – Jun 2021</span><div><b>Senior Financial Analyst, Supply Chain Finance</b><span class="co">The Home Depot</span>Owned the labor P&amp;L for a $500M expense portfolio: forecasting, variance analysis, and cost optimization.</div></li>
+    <li><span class="when">Nov 2016 – Nov 2019</span><div><b>Data Analyst (promoted from Associate Analyst)</b><span class="co">IQVIA</span>Market sizing, forecasting, and sales analytics supporting pharmaceutical product launches.</div></li>
+    <li><span class="when">Education</span><div><b>BS, Neuroscience, cum laude</b><span class="co">Vanderbilt University</span></div></li>
   </ul>
 </section>
 
 <section id="skills">
   <h2>Toolkit</h2>
   <div class="chips">
-    <span class="chip">SQL</span><span class="chip">Python</span><span class="chip">BigQuery</span><span class="chip">Vertex AI</span><span class="chip">Looker</span><span class="chip">Tableau</span><span class="chip">Salesforce data</span><span class="chip">Revenue forecasting</span><span class="chip">Pricing strategy</span><span class="chip">GTM analytics</span><span class="chip">Claude for daily workflow and rapid POCs</span>
+    <span class="chip">SQL</span><span class="chip">Python</span><span class="chip">BigQuery</span><span class="chip">Vertex AI</span><span class="chip">Looker</span><span class="chip">Tableau</span><span class="chip">Power BI</span><span class="chip">GCP</span><span class="chip">Databricks</span><span class="chip">Excel</span><span class="chip">Salesforce data</span><span class="chip">Revenue forecasting</span><span class="chip">Pricing strategy</span><span class="chip">GTM analytics</span><span class="chip">Claude for daily workflow and rapid POCs</span>
   </div>
   <p style="margin-top:20px;color:var(--mute);font-size:15px">Certified: Cloud Digital Leader · Associate Data Practitioner · Tableau Desktop Certified Professional. Languages: English, Spanish.</p>
 </section>
@@ -204,7 +206,7 @@ main:focus{outline:none}
 </section>
 </main>
 
-<footer>© <span id="y"></span> Jorge · Atlanta, GA</footer>
+<footer>© <span id="y"></span> Jorge Antunez · Atlanta, GA</footer>
 </div>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
