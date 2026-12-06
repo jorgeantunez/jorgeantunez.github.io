@@ -57,7 +57,7 @@ nav{display:flex;align-items:center;gap:6px;height:64px}
 .kbtn{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:8px 10px 8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);font:600 13px var(--sans);cursor:pointer;min-height:40px}
 .kbtn:hover{color:var(--ink);border-color:var(--mute)}
 kbd{font:600 11px var(--mono);padding:3px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--bg);color:var(--mute)}
-@media (max-width:820px){.js .links{display:none}}
+@media (max-width:1020px){.js .links{display:none}}
 @media (hover:none){.kbtn kbd{display:none}}
 
 /* Hero */
@@ -228,6 +228,79 @@ h2 em{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;color:var(-
 footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+/* Lab dashboard (simulated data) */
+.lab{--c1:#00826a;--c2:#c07a14;--c0:#c9c4b8;--gl:#ebe7dd;--ax:#cfc9bc;--up:#006c10;--down:#b3261e}
+@media (prefers-color-scheme:dark){.lab{--c1:#1f9e86;--c2:#cf8f18;--c0:#3b444a;--gl:#20272b;--ax:#3a4248;--up:#53c556;--down:#f08a7e}}
+.dash{border:1px solid var(--line);border-radius:24px;background:var(--bg2);padding:24px}
+.dash-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:start;margin-bottom:18px}
+.dash-head h3{margin:0;font:800 22px/1.25 var(--sans);letter-spacing:-.02em}
+.dash-head p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.sim{display:inline-block;padding:5px 12px;border:1px dashed var(--amber);border-radius:999px;color:var(--amber);font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.filters{display:none;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 16px}
+.js .filters{display:flex}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;margin:0;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.seg label{position:relative}
+.seg input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
+.seg span{display:block;padding:8px 14px;border-radius:9px;font:600 13px var(--sans);color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
+.seg input:hover+span{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.seg input:checked+span{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+span{outline:3px solid var(--accent);outline-offset:1px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi .l{font-size:13px;color:var(--mute)}
+.kpi .v{display:block;font:700 30px/1.1 var(--sans);letter-spacing:-.02em;margin:6px 0 4px}
+.kpi .dl{font-size:13px;font-weight:600;color:var(--mute)}
+.kpi .up{color:var(--up)}.kpi .down{color:var(--down)}
+.kpi svg{display:block;margin-top:10px;width:100%;height:30px;overflow:visible}
+.panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.panel.wide{grid-column:1/-1}
+.panel h4{margin:0;font:700 16px/1.3 var(--sans)}
+.panel .sub{margin:2px 0 12px;color:var(--mute);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 8px;padding:0;list-style:none;font-size:13px;color:var(--mute)}
+.legend li{display:flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px}
+.sw.ln{width:16px;height:2px;border-radius:2px}
+.sw.dt{width:10px;height:10px;border-radius:50%}
+.bg1{background:var(--c1)}.bg2{background:var(--c2)}.bg0{background:var(--c0)}.bgax{background:var(--ax)}
+.bgband{background:color-mix(in srgb,var(--c2) 22%,transparent)}
+.viz{position:relative;min-height:120px}
+.viz svg{display:block;overflow:visible;touch-action:pan-y}
+.viz svg:focus{outline:none}
+.viz svg:focus-visible{outline:3px solid var(--accent);outline-offset:6px;border-radius:8px}
+.viz text{font:12px var(--sans);fill:var(--mute)}
+.viz .tick{font-variant-numeric:tabular-nums}
+.viz .lbl{fill:var(--ink);font-weight:600}
+.gl{stroke:var(--gl);stroke-width:1}.ax{stroke:var(--ax);stroke-width:1}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ln.s1{stroke:var(--c1)}.ln.s2{stroke:var(--c2)}.ln.s0{stroke:var(--ax)}
+.band{fill:var(--c2);opacity:.12}
+.f1{fill:var(--c1)}.f2{fill:var(--c2)}.f0{fill:var(--c0)}
+.dot{stroke:var(--card);stroke-width:2}
+.dot.s1{fill:var(--c1)}.dot.s2{fill:var(--c2)}
+.chl{stroke:var(--mute);stroke-width:1;opacity:.55}
+.mk{transition:opacity .15s}.mk.hot{opacity:.72}
+.tip{position:absolute;left:0;top:0;z-index:5;pointer-events:none;min-width:160px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);box-shadow:0 12px 30px -12px rgba(0,0,0,.35);font-size:13px;line-height:1.5}
+.tip-h{margin-bottom:6px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tip-r{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tip-r b{color:var(--ink);font-variant-numeric:tabular-nums}.tip-r span{color:var(--mute)}
+.k{display:inline-block;flex:none;width:14px;height:2px;border-radius:2px}
+.k.s1{background:var(--c1)}.k.s2{background:var(--c2)}.k.s0{background:var(--c0)}.k.band{height:8px;background:color-mix(in srgb,var(--c2) 25%,transparent)}
+.insight{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--accent) 7%,transparent);font-size:14px;line-height:1.55}
+.insight b{margin-right:8px;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.tbl{margin-top:12px;font-size:13px}
+.tbl summary{cursor:pointer;color:var(--mute);font-weight:600;width:max-content}
+.tbl summary:hover{color:var(--ink)}
+.tbl-wrap{overflow-x:auto;margin-top:8px}
+.tbl table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tbl th{color:var(--mute);font-weight:600}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.disclaimer{margin:16px 0 0;font-size:12px;color:var(--mute)}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.panels{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.dash{padding:14px;border-radius:18px}.kpis{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}}
+@media print{.filters,.tip{display:none!important}.dash{background:none;padding:0;border:0}.kpi,.panel{break-inside:avoid}.insight{background:none}}
+
 /* Command palette + toast */
 dialog#cmdk{width:min(560px,calc(100vw - 32px));margin:12vh auto auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
 dialog#cmdk::backdrop{background:rgba(5,8,10,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
@@ -286,7 +359,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
     <nav aria-label="Primary">
       <a class="brand" href="#main"><i aria-hidden="true"></i>Jorge Antunez</a>
       <div class="links">
-        <a href="#impact">Impact</a><a href="#work">Selected work</a><a href="#cases">Case studies</a><a href="#path">Experience</a><a href="#skills">Toolkit</a><a href="#contact">Contact</a>
+        <a href="#impact">Impact</a><a href="#work">Selected work</a><a href="#cases">Case studies</a><a href="#lab">Lab</a><a href="#path">Experience</a><a href="#skills">Toolkit</a><a href="#contact">Contact</a>
       </div>
       <button class="kbtn" id="cmdk-open" type="button" hidden aria-haspopup="dialog"><span>Jump to</span><kbd><span class="k-mod">⌘</span>K</kbd></button>
     </nav>
@@ -409,10 +482,74 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
   </div>
 </section>
 
+<section id="lab" aria-labelledby="lab-title">
+  <div class="wrap">
+    <div class="sh rv">
+      <div><span class="eyebrow">04 · Lab</span><h2 id="lab-title">Dashboards from the <em>final frontier</em></h2></div>
+      <p>The playbook I use at work (forecast post-mortems, price waterfalls, territory coverage, product mix), run on an invented Star Trek–themed dataset. Filter it, hover it, or tab through it.</p>
+    </div>
+    <div class="dash lab rv">
+      <div class="dash-head">
+        <div><h3>Starfleet Commerce Office · Business review</h3><p>Dilithium and starship services across the four quadrants</p></div>
+        <span class="sim">Simulated data</span>
+      </div>
+      <form class="filters" aria-label="Dashboard filters" onsubmit="return false">
+        <fieldset class="seg"><legend class="sr-only">Time range</legend>
+          <label><input type="radio" name="lab-r" value="12" checked><span>Last 12 months</span></label>
+          <label><input type="radio" name="lab-r" value="24"><span>Last 24 months</span></label>
+        </fieldset>
+        <fieldset class="seg"><legend class="sr-only">Quadrant</legend>
+          <label><input type="radio" name="lab-q" value="All" checked><span>All quadrants</span></label>
+          <label><input type="radio" name="lab-q" value="Alpha"><span>Alpha</span></label>
+          <label><input type="radio" name="lab-q" value="Beta"><span>Beta</span></label>
+          <label><input type="radio" name="lab-q" value="Gamma"><span>Gamma</span></label>
+          <label><input type="radio" name="lab-q" value="Delta"><span>Delta</span></label>
+        </fieldset>
+      </form>
+      <div class="kpis" id="lab-kpis"></div>
+      <div class="panels">
+        <article class="panel wide">
+          <h4>Bookings: actual vs forecast</h4>
+          <p class="sub">Monthly bookings in millions of credits, with the forecast’s range shaded · simulated</p>
+          <ul class="legend"><li><i class="sw ln bg1"></i>Actual</li><li><i class="sw ln bg2"></i>Forecast</li><li><i class="sw bgband"></i>Forecast range</li></ul>
+          <div class="viz" id="v-line"><div class="tip" role="status" hidden></div></div>
+          <p class="insight" id="i-line"></p>
+          <details class="tbl"><summary>View data table</summary><div class="tbl-wrap" id="t-line"></div></details>
+        </article>
+        <article class="panel">
+          <h4>Dilithium price waterfall</h4>
+          <p class="sub">Credits per unit, from list price to pocket price · simulated</p>
+          <ul class="legend"><li><i class="sw bg1"></i>Price</li><li><i class="sw bg2"></i>Leakage</li></ul>
+          <div class="viz" id="v-wf"><div class="tip" role="status" hidden></div></div>
+          <p class="insight" id="i-wf"></p>
+          <details class="tbl"><summary>View data table</summary><div class="tbl-wrap" id="t-wf"></div></details>
+        </article>
+        <article class="panel">
+          <h4>Bookings by product line</h4>
+          <p class="sub">Millions of credits in the selected range · simulated</p>
+          <div class="viz" id="v-mix"><div class="tip" role="status" hidden></div></div>
+          <p class="insight" id="i-mix"></p>
+          <details class="tbl"><summary>View data table</summary><div class="tbl-wrap" id="t-mix"></div></details>
+        </article>
+        <article class="panel wide">
+          <h4>Starbase coverage by sector</h4>
+          <p class="sub">Open opportunity vs starship-days of coverage per month, one dot per sector · simulated</p>
+          <ul class="legend"><li><i class="sw dt bg2"></i>Under-covered</li><li><i class="sw dt bg0"></i>Covered in line with opportunity</li><li><i class="sw ln bgax"></i>Fleet median coverage</li></ul>
+          <div class="viz" id="v-cov"><div class="tip" role="status" hidden></div></div>
+          <p class="insight" id="i-cov"></p>
+          <details class="tbl"><summary>View data table</summary><div class="tbl-wrap" id="t-cov"></div></details>
+        </article>
+      </div>
+      <noscript><p class="disclaimer">Turn on JavaScript to see the interactive dashboard.</p></noscript>
+      <p class="disclaimer">Fan-made demo with invented numbers. Star Trek and related names belong to their owners; this page isn’t affiliated with or endorsed by them.</p>
+    </div>
+  </div>
+</section>
+
 <section id="path" aria-labelledby="path-title">
   <div class="wrap">
     <div class="sh rv">
-      <div><span class="eyebrow">04 · Experience</span><h2 id="path-title">From analyst to <em>director</em></h2></div>
+      <div><span class="eyebrow">05 · Experience</span><h2 id="path-title">From analyst to <em>director</em></h2></div>
     </div>
     <ol class="tl">
       <li class="rv"><span class="when">Jul 2025 – Present</span><h3>Finance BI Director, Strategic Finance &amp; Analytics</h3><span class="co">Equifax</span><p>Runs the weekly forecasting meeting with finance and GTM leadership. Builds the customer 360 semantic layer, unit economics models, and agentic workflows for finance leadership.</p></li>
@@ -428,7 +565,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
 <section id="skills" aria-labelledby="skills-title">
   <div class="wrap">
     <div class="sh rv">
-      <div><span class="eyebrow">05 · Toolkit</span><h2 id="skills-title">The <em>stack</em></h2></div>
+      <div><span class="eyebrow">06 · Toolkit</span><h2 id="skills-title">The <em>stack</em></h2></div>
     </div>
   </div>
   <div class="mq rv">
@@ -448,7 +585,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
 
 <section id="contact" aria-labelledby="contact-title">
   <div class="wrap">
-    <span class="eyebrow rv">06 · Contact</span>
+    <span class="eyebrow rv">07 · Contact</span>
     <h2 class="cta rv" id="contact-title">Let’s <em class="grad">talk.</em></h2>
     <p class="rv">Open to conversations about senior GTM, pricing, and finance analytics work.</p>
     <div class="btns rv">
@@ -556,7 +693,7 @@ const dlg=d.getElementById('cmdk'),q=d.getElementById('cmdk-q'),ul=d.getElementB
 const isMac=/Mac|iPhone|iPad|iPod/.test(navigator.platform||navigator.userAgent);
 d.querySelectorAll('.k-mod').forEach(e=>e.textContent=isMac?'⌘':'Ctrl ');
 const go=id=>()=>{const el=d.getElementById(id);el.scrollIntoView({behavior:reduce()?'auto':'smooth'});el.setAttribute('tabindex','-1');el.focus({preventScroll:true})};
-const acts=[['Impact','Section',go('impact')],['Selected work','Section',go('work')],['Case studies','Section',go('cases')],['Experience','Section',go('path')],['Toolkit','Section',go('skills')],['Contact','Section',go('contact')],
+const acts=[['Impact','Section',go('impact')],['Selected work','Section',go('work')],['Case studies','Section',go('cases')],['Lab: Star Trek dashboards','Section',go('lab')],['Experience','Section',go('path')],['Toolkit','Section',go('skills')],['Contact','Section',go('contact')],
   ['Email Jorge','Action',()=>{location.href='mailto:'+EMAIL}],['Copy email address','Action',copyEmail],['Open LinkedIn','Link',()=>open(LI,'_blank','noopener')],['Open GitHub','Link',()=>open(GH,'_blank','noopener')],['Print or save as PDF','Action',()=>setTimeout(()=>print(),200)]];
 let cur=0,shown=[];
 const mark=()=>{[...ul.children].forEach((li,i)=>li.setAttribute('aria-selected',shown.length?String(i===cur):'false'));if(shown.length){q.setAttribute('aria-activedescendant','ck-'+cur);ul.children[cur].scrollIntoView({block:'nearest'})}else q.removeAttribute('aria-activedescendant')};
@@ -616,6 +753,230 @@ if(cv&&cv.getContext){
   hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();tiltT=(.5-(e.clientY-r.top)/r.height)*1.4});
   hero.addEventListener('pointerleave',()=>tiltT=0);
 }
+})();
+</script>
+<script>
+/* Lab dashboard: an invented, Star Trek-themed dataset. Every number below is simulated. */
+(()=>{
+const d=document,NS='http://www.w3.org/2000/svg',lab=d.getElementById('lab');
+if(!lab||!window.ResizeObserver)return;
+
+/* ---------- Simulated data (seeded, so it is the same on every visit) ---------- */
+let seed=2401;
+const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const Q=['Alpha','Beta','Gamma','Delta'],M=24,F=6,SHOCK=[14,15];
+const MON=Array.from({length:M+F},(_,i)=>(2401+Math.floor(i/12))+'.'+String(i%12+1).padStart(2,'0'));
+const CFG={Alpha:{b:420,g:.012,v:.035},Beta:{b:260,g:.014,v:.045},Gamma:{b:150,g:.03,v:.06},Delta:{b:48,g:.05,v:.1}};
+const B={};
+Q.forEach(q=>{const c=CFG[q],fc=[],act=[],half=[];
+  for(let i=0;i<M+F;i++){
+    const t=c.b*Math.pow(1+c.g,i)*(1+.06*Math.sin(i/12*2*Math.PI));fc.push(t);
+    if(i<M)act.push(t*((q==='Alpha'||q==='Beta')&&SHOCK.includes(i)?.86:1)*(1+(rnd()-.5)*2*c.v));
+    half.push(i<M?0:t*(c.v*1.3+.014*(i-M+1)));
+  }
+  B[q]={fc,act,half};
+});
+const sumOf=(k,n)=>Array.from({length:n},(_,i)=>Q.reduce((a,q)=>a+B[q][k][i],0));
+B.All={fc:sumOf('fc',M+F),act:sumOf('act',M),half:sumOf('half',M+F)};
+const total=(q,a,b)=>B[q].act.slice(a,b).reduce((x,y)=>x+y,0);
+
+const STEPS=[['Volume discounts','Volume'],['Broker commissions (Ferengi)','Brokers'],['Warp freight','Freight'],['Payment terms','Terms']];
+const LEAK={Alpha:[9,4,2,1],Beta:[11,5,3,1.5],Gamma:[13,9,6,2],Delta:[8,6,11,3]};
+const PROD=['Dilithium supply','Warp core service','Replicator licensing','Subspace relay bandwidth','Holodeck hours'];
+const MIX={Alpha:[.38,.22,.18,.12,.10],Beta:[.42,.24,.12,.14,.08],Gamma:[.55,.18,.08,.14,.05],Delta:[.61,.2,.04,.12,.03]};
+const weights=r=>Object.fromEntries(Q.map(q=>[q,total(q,M-r,M)]));
+const leakFor=(q,r)=>{if(q!=='All')return LEAK[q];const w=weights(r),W=Q.reduce((a,x)=>a+w[x],0);return STEPS.map((_,j)=>Q.reduce((a,x)=>a+LEAK[x][j]*w[x],0)/W)};
+const mixFor=(q,r)=>{if(q!=='All'){const t=total(q,M-r,M);return MIX[q].map(m=>m*t)}const w=weights(r);return PROD.map((_,j)=>Q.reduce((a,x)=>a+MIX[x][j]*w[x],0))};
+
+const SECTORS=[],used=new Set([1]),COUNT={Alpha:12,Beta:9,Gamma:7,Delta:4},UNDER={Alpha:.12,Beta:.2,Gamma:.45,Delta:.5};
+Q.forEach(q=>{for(let k=0;k<COUNT[q];k++){
+  let n=1;if(!(q==='Alpha'&&k===0)){do{n=2+Math.floor(rnd()*997)}while(used.has(n));used.add(n)}
+  const opp=20+Math.pow(rnd(),1.5)*220,under=rnd()<UNDER[q];
+  SECTORS.push({name:'Sector '+String(n).padStart(3,'0'),q,opp,cov:opp*.55*(under?.3+rnd()*.15:.8+rnd()*.45)});
+}});
+const ratios=SECTORS.map(x=>x.cov/x.opp).sort((a,b)=>a-b),MED=ratios[Math.floor(ratios.length/2)];
+SECTORS.forEach(x=>x.under=x.cov/x.opp<MED*.6);
+
+/* ---------- Helpers ---------- */
+const fmtCr=v=>v>=1000?(v/1000).toFixed(1)+'B cr':Math.round(v)+'M cr';
+const pct=(v,dp=1)=>(v*100).toFixed(dp)+'%';
+const sgn=(v,dp=1)=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(dp)+'%';
+const nice=max=>{const raw=max/4,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p,step=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;return{step,max:Math.ceil(max/step)*step}};
+const tickFmt=v=>v>=10000?Math.round(v/1000)+'K':Math.round(v).toLocaleString('en-US');
+const el=(tag,a,p)=>{const e=d.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(p)p.append(e);return e};
+const tx=(p,x,y,s,a={})=>{const t=el('text',Object.assign({x,y},a),p);t.textContent=s;return t};
+const path=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
+const vbar=(x,y,w,h,top)=>{const r=Math.min(4,h/2,w/2);return top?`M${x},${y+h}V${y+r}Q${x},${y} ${x+r},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h}Z`:`M${x},${y}V${y+h-r}Q${x},${y+h} ${x+r},${y+h}H${x+w-r}Q${x+w},${y+h} ${x+w},${y+h-r}V${y}Z`};
+const hbar=(x,y,w,h)=>{const r=Math.min(4,h/2,w/2);return `M${x},${y}H${x+w-r}Q${x+w},${y} ${x+w},${y+r}V${y+h-r}Q${x+w},${y+h} ${x+w-r},${y+h}H${x}Z`};
+const fresh=(wrap,W,H,label)=>{const old=wrap.querySelector('svg');const svg=el('svg',{width:W,height:H,viewBox:`0 0 ${W} ${H}`,role:'group','aria-label':label+'. Use the arrow keys to read values.'});
+  if(old)old.replaceWith(svg);else wrap.prepend(svg);return svg};
+const tip=(wrap,x,y,title,rows)=>{const t=wrap.querySelector('.tip');t.textContent='';
+  const h=d.createElement('div');h.className='tip-h';h.textContent=title;t.append(h);
+  rows.forEach(r=>{const row=d.createElement('div');row.className='tip-r';if(r.k){const k=d.createElement('i');k.className='k '+r.k;row.append(k)}
+    const b=d.createElement('b');b.textContent=r.v;const s=d.createElement('span');s.textContent=r.l;row.append(b,s);t.append(row)});
+  t.hidden=false;const W=wrap.clientWidth,tw=t.offsetWidth,th=t.offsetHeight;
+  let left=x+16;if(left+tw>W)left=x-tw-16;if(left<0)left=Math.max(0,Math.min(W-tw,x-tw/2));
+  let top=y-th-14;if(top<0)top=y+16;t.style.transform=`translate(${Math.round(left)}px,${Math.round(top)}px)`};
+const hideTip=wrap=>{wrap.querySelector('.tip').hidden=true};
+const interact=(wrap,svg,n,show,hide,pick)=>{let cur=-1;svg.setAttribute('tabindex','0');
+  const off=()=>{cur=-1;hide();hideTip(wrap)};
+  svg.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),k=pick(e.clientX-r.left,e.clientY-r.top);if(k<0||k>=n){off();return}if(k!==cur){cur=k;show(k)}});
+  svg.addEventListener('pointerleave',off);
+  svg.addEventListener('focus',()=>{if(cur<0)cur=0;show(cur)});
+  svg.addEventListener('blur',off);
+  svg.addEventListener('keydown',e=>{let k=cur<0?0:cur;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')k=Math.min(n-1,k+1);else if(e.key==='ArrowLeft'||e.key==='ArrowUp')k=Math.max(0,k-1);
+    else if(e.key==='Home')k=0;else if(e.key==='End')k=n-1;else if(e.key==='Escape'){off();return}else return;
+    e.preventDefault();cur=k;show(k)});
+};
+const table=(id,head,rows)=>{const box=d.getElementById(id);box.textContent='';const t=d.createElement('table'),th=d.createElement('thead'),hr=d.createElement('tr');
+  head.forEach(h=>{const c=d.createElement('th');c.scope='col';c.textContent=h;hr.append(c)});th.append(hr);t.append(th);
+  const tb=d.createElement('tbody');rows.forEach(r=>{const tr=d.createElement('tr');r.forEach((v,i)=>{const c=d.createElement(i?'td':'th');if(!i)c.scope='row';c.textContent=v;tr.append(c)});tb.append(tr)});t.append(tb);box.append(t)};
+const insight=(id,s)=>{const p=d.getElementById(id);p.textContent='';const b=d.createElement('b');b.textContent='Insight';p.append(b,d.createTextNode(s))};
+
+const st={q:'All',r:12};
+
+/* ---------- KPI tiles ---------- */
+const spark=(svg,vals)=>{const W=svg.clientWidth||200,H=30,mn=Math.min(...vals),mx=Math.max(...vals),X=i=>3+(W-6)*i/(vals.length-1),Y=v=>H-3-(H-6)*(v-mn)/((mx-mn)||1);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.textContent='';el('path',{d:path(vals.map((v,i)=>[X(i),Y(v)])),class:'ln s0'},svg);
+  el('circle',{cx:X(vals.length-1),cy:Y(vals[vals.length-1]),r:4,class:'dot s1'},svg)};
+function renderKpis(){
+  const {q,r}=st,box=d.getElementById('lab-kpis'),A=B[q];
+  const book=total(q,M-r,M),yoy=total(q,12,24)/total(q,0,12)-1;
+  const leak=leakFor(q,r).reduce((a,b)=>a+b,0);
+  const acc=(a,b)=>1-A.act.slice(a,b).reduce((s,v,i)=>s+Math.abs(v/A.fc[a+i]-1),0)/(b-a);
+  const accNow=acc(M-r,M),accPrev=r===12?acc(0,12):null;
+  const secs=SECTORS.filter(x=>q==='All'||x.q===q),oppAll=secs.reduce((a,x)=>a+x.opp,0),oppOk=secs.filter(x=>!x.under).reduce((a,x)=>a+x.opp,0),nUnder=secs.filter(x=>x.under).length;
+  const tiles=[
+    {l:'Bookings',v:fmtCr(book),dl:{v:yoy,t:' vs prior 12 months'},sp:A.act.slice(M-12,M)},
+    {l:'Pocket price',v:pct(1-leak/100),note:'of list price kept after leakage'},
+    {l:'Forecast accuracy',v:pct(accNow),dl:accPrev==null?null:{v:accNow-accPrev,t:' pts vs prior 12 months',pts:true},note:accPrev==null?'1 − MAPE, last 24 months':null,sp:A.act.slice(M-12,M).map((v,i)=>1-Math.abs(v/A.fc[M-12+i]-1))},
+    {l:'Opportunity covered',v:pct(oppOk/oppAll,0),note:nUnder+' of '+secs.length+' sectors under-covered'}];
+  box.textContent='';
+  tiles.forEach(t=>{const k=d.createElement('div');k.className='kpi';
+    const l=d.createElement('span');l.className='l';l.textContent=t.l;const v=d.createElement('span');v.className='v';v.textContent=t.v;k.append(l,v);
+    const dl=d.createElement('span');dl.className='dl';
+    if(t.dl){const up=t.dl.v>=0;const s=d.createElement('span');s.className=up?'up':'down';
+      s.textContent=(up?'▲ ':'▼ ')+(t.dl.pts?(up?'+':'−')+Math.abs(t.dl.v*100).toFixed(1):sgn(t.dl.v));dl.append(s,d.createTextNode(t.dl.t))}
+    else dl.textContent=t.note||'';
+    k.append(dl);
+    if(t.sp){const s=el('svg',{'aria-hidden':'true',preserveAspectRatio:'none'});k.append(s);requestAnimationFrame(()=>spark(s,t.sp))}
+    box.append(k)});
+}
+
+/* ---------- Forecast vs actual line ---------- */
+function renderLine(){
+  const wrap=d.getElementById('v-line'),W=wrap.clientWidth;if(!W)return;
+  const {q,r}=st,A=B[q],i0=M-r,n=r+F,idx=Array.from({length:n},(_,k)=>i0+k);
+  const H=W<520?250:310,m={l:52,r:W<520?14:76,t:18,b:30};
+  const svg=fresh(wrap,W,H,'Line chart of monthly bookings, actual versus forecast, for '+(q==='All'?'all quadrants':q+' quadrant'));
+  const hi=Math.max(...idx.map(i=>Math.max(A.fc[i]+A.half[i],i<M?A.act[i]:0))),lo=Math.min(...idx.map(i=>Math.min(A.fc[i]-A.half[i],i<M?A.act[i]:Infinity)));
+  const ny=nice((hi-lo)*1.15),y0=Math.max(0,Math.floor((lo-(hi-lo)*.08)/ny.step)*ny.step),y1=Math.ceil(hi*1.02/ny.step)*ny.step;
+  const X=k=>m.l+(W-m.l-m.r)*k/(n-1),Y=v=>H-m.b-(H-m.t-m.b)*(v-y0)/(y1-y0);
+  for(let v=y0;v<=y1+1e-9;v+=ny.step){el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),class:v>y0?'gl':'ax'},svg);tx(svg,m.l-8,Y(v)+4,tickFmt(v),{class:'tick','text-anchor':'end'})}
+  const every=W<520?6:3;idx.forEach((i,k)=>{if(k%every===0)tx(svg,X(k),H-m.b+18,MON[i],{class:'tick','text-anchor':'middle'})});
+  const kNow=M-1-i0,fut=idx.map((i,k)=>[i,k]).filter(([i])=>i>=M-1);
+  el('path',{d:path(fut.map(([i,k])=>[X(k),Y(A.fc[i]+A.half[i])]))+path(fut.slice().reverse().map(([i,k])=>[X(k),Y(A.fc[i]-A.half[i])])).replace('M','L')+'Z',class:'band'},svg);
+  el('line',{x1:X(kNow),x2:X(kNow),y1:m.t,y2:H-m.b,class:'ax'},svg);tx(svg,X(kNow)+6,m.t+4,'Now',{class:'tick'});
+  el('path',{d:path(idx.map((i,k)=>[X(k),Y(A.fc[i])])),class:'ln s2'},svg);
+  el('path',{d:path(idx.filter(i=>i<M).map((i,k)=>[X(k),Y(A.act[i])])),class:'ln s1'},svg);
+  el('circle',{cx:X(kNow),cy:Y(A.act[M-1]),r:4,class:'dot s1'},svg);el('circle',{cx:X(n-1),cy:Y(A.fc[M+F-1]),r:4,class:'dot s2'},svg);
+  if(W>=520){tx(svg,X(n-1)+10,Y(A.fc[M+F-1])+4,'Forecast',{class:'lbl'});tx(svg,X(kNow)-10,Y(A.act[M-1])-12,'Actual',{class:'lbl','text-anchor':'end'})}
+  const ch=el('g',{visibility:'hidden'},svg),chl=el('line',{y1:m.t,y2:H-m.b,class:'chl'},ch),d1=el('circle',{r:4,class:'dot s1'},ch),d2=el('circle',{r:4,class:'dot s2'},ch);
+  interact(wrap,svg,n,k=>{const i=idx[k],rows=[];ch.setAttribute('visibility','visible');chl.setAttribute('x1',X(k));chl.setAttribute('x2',X(k));
+      d2.setAttribute('cx',X(k));d2.setAttribute('cy',Y(A.fc[i]));
+      if(i<M){d1.style.display='';d1.setAttribute('cx',X(k));d1.setAttribute('cy',Y(A.act[i]));rows.push({k:'s1',v:fmtCr(A.act[i]),l:'Actual'},{k:'s2',v:fmtCr(A.fc[i]),l:'Forecast (backtest)'},{v:sgn(A.act[i]/A.fc[i]-1),l:'Actual vs forecast'})}
+      else{d1.style.display='none';rows.push({k:'s2',v:fmtCr(A.fc[i]),l:'Forecast'},{k:'band',v:fmtCr(A.fc[i]-A.half[i])+' – '+fmtCr(A.fc[i]+A.half[i]),l:'Range'})}
+      tip(wrap,X(k),Y(Math.max(A.fc[i]+A.half[i],i<M?A.act[i]:0)),'Stardate '+MON[i],rows)},
+    ()=>ch.setAttribute('visibility','hidden'),
+    x=>Math.max(0,Math.min(n-1,Math.round((x-m.l)/(W-m.l-m.r)*(n-1)))));
+  const errs=idx.filter(i=>i<M).map(i=>({i,e:A.act[i]/A.fc[i]-1})),mape=errs.reduce((a,x)=>a+Math.abs(x.e),0)/errs.length,worst=errs.reduce((a,x)=>Math.abs(x.e)>Math.abs(a.e)?x:a);
+  const g=A.fc.slice(M,M+F).reduce((a,b)=>a+b,0)/A.act.slice(M-F,M).reduce((a,b)=>a+b,0)-1;
+  const shock=SHOCK.includes(worst.i)&&q!=='Gamma'&&q!=='Delta';
+  insight('i-line',`Backtest error (MAPE) is ${pct(mape)} over ${r} months. The biggest miss was ${MON[worst.i]} at ${sgn(worst.e)}`+(shock?', when the Neutral Zone shipping disruption hit, which the model had no signal for. The post-mortem adds a disruption flag as a model input.':'. Misses look like noise rather than bias, so the model stays as is this cycle.')+` The next 6 months are forecast at ${sgn(g)} vs the last 6.`);
+  table('t-line',['Stardate','Actual','Forecast','Actual vs forecast / range'],idx.map(i=>[MON[i],i<M?fmtCr(A.act[i]):'–',fmtCr(A.fc[i]),i<M?sgn(A.act[i]/A.fc[i]-1):fmtCr(A.fc[i]-A.half[i])+' – '+fmtCr(A.fc[i]+A.half[i])]));
+}
+
+/* ---------- Price waterfall ---------- */
+function renderWf(){
+  const wrap=d.getElementById('v-wf'),W=wrap.clientWidth;if(!W)return;
+  const {q,r}=st,lk=leakFor(q,r),pocket=100-lk.reduce((a,b)=>a+b,0);
+  const items=[{n:'List price',s:'List',from:0,to:100,c:'f1'}];let cum=100;
+  STEPS.forEach((s,j)=>{items.push({n:s[0],s:s[1],from:cum-lk[j],to:cum,c:'f2',d:-lk[j]});cum-=lk[j]});
+  items.push({n:'Pocket price',s:'Pocket',from:0,to:pocket,c:'f1'});
+  const slot=(W-48)/items.length,tight=slot<64,H=tight?296:280,m={l:40,r:8,t:26,b:tight?46:30},bw=Math.min(24,slot*.6);
+  const svg=fresh(wrap,W,H,'Waterfall chart from list price to pocket price');
+  const Y=v=>H-m.b-(H-m.t-m.b)*v/100;
+  [0,25,50,75,100].forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),class:v?'gl':'ax'},svg);tx(svg,m.l-8,Y(v)+4,v,{class:'tick','text-anchor':'end'})});
+  const cx=j=>m.l+slot*j+slot/2,marks=[];
+  items.forEach((it,j)=>{
+    if(j<items.length-1){const lvl=it.c==='f1'?it.to:it.from;el('line',{x1:cx(j)+bw/2,x2:cx(j+1)-bw/2,y1:Y(lvl),y2:Y(lvl),class:'ax'},svg)}
+    const top=it.c==='f1';marks.push(el('path',{d:vbar(cx(j)-bw/2,Y(it.to),bw,Math.max(1,Y(it.from)-Y(it.to)),top),class:'mk '+it.c},svg));
+    tx(svg,cx(j),Y(it.to)-8,it.d!=null?'−'+Math.abs(it.d).toFixed(1):it.to.toFixed(it.to%1?1:0),{class:'lbl','text-anchor':'middle'});
+    tx(svg,cx(j),H-m.b+18+(tight&&j%2?16:0),it.s,{class:'tick','text-anchor':'middle'});
+  });
+  interact(wrap,svg,items.length,j=>{marks.forEach((mk,k)=>mk.classList.toggle('hot',k===j));const it=items[j];
+      tip(wrap,cx(j),Y(it.to),it.n,it.d!=null?[{k:'s2',v:'−'+Math.abs(it.d).toFixed(1)+' cr',l:'per unit'},{v:pct(Math.abs(it.d)/100),l:'of list price'}]:[{k:'s1',v:it.to.toFixed(1)+' cr',l:'per unit'},{v:pct(it.to/100),l:'of list price'}])},
+    ()=>marks.forEach(mk=>mk.classList.remove('hot')),
+    x=>Math.floor((x-m.l)/slot));
+  const big=lk.indexOf(Math.max(...lk));
+  insight('i-wf',`${(100-pocket).toFixed(1)}% of list price leaks away before it reaches the pocket. The biggest lever is ${STEPS[big][0].toLowerCase()}, at ${lk[big].toFixed(1)} credits per unit`+(STEPS[big][1]==='Freight'?': warp freight to the frontier costs more than the discounts do.':'.'));
+  table('t-wf',['Step','Credits per unit','Share of list'],items.map(it=>[it.n,it.d!=null?'−'+Math.abs(it.d).toFixed(1):it.to.toFixed(1),pct((it.d!=null?Math.abs(it.d):it.to)/100)]));
+}
+
+/* ---------- Product mix (ranked bars) ---------- */
+function renderMix(){
+  const wrap=d.getElementById('v-mix'),W=wrap.clientWidth;if(!W)return;
+  const {q,r}=st,vals=mixFor(q,r),tot=vals.reduce((a,b)=>a+b,0),rows=PROD.map((p,j)=>({p,v:vals[j]})).sort((a,b)=>b.v-a.v);
+  const narrow=W<480,rh=narrow?52:46,H=rows.length*rh,lw=narrow?0:Math.min(190,W*.44),vw=74,bh=narrow?16:20,max=rows[0].v;
+  const svg=fresh(wrap,W,H,'Bar chart of bookings by product line');
+  el('line',{x1:lw,x2:lw,y1:0,y2:H,class:'ax'},svg);
+  const marks=rows.map((row,j)=>{const y=narrow?j*rh+26:j*rh+(rh-bh)/2,w=Math.max(2,(W-lw-vw)*row.v/max);
+    tx(svg,0,narrow?j*rh+18:y+bh/2+4,row.p,{class:'lbl'});
+    const mk=el('path',{d:hbar(lw,y,w,bh),class:'mk f1'},svg);tx(svg,lw+w+8,y+bh/2+4,fmtCr(row.v),{class:'tick'});return mk});
+  interact(wrap,svg,rows.length,j=>{marks.forEach((mk,k)=>mk.classList.toggle('hot',k===j));const row=rows[j];
+      tip(wrap,lw+(W-lw-vw)*row.v/max,narrow?j*rh+34:j*rh+rh/2,row.p,[{k:'s1',v:fmtCr(row.v),l:'bookings'},{v:pct(row.v/tot),l:'of total'}])},
+    ()=>marks.forEach(mk=>mk.classList.remove('hot')),
+    (x,y)=>Math.floor(y/rh));
+  const top=rows[0],sh=top.v/tot;
+  insight('i-mix',`${top.p} is ${pct(sh,0)} of bookings, and ${rows[1].p.toLowerCase()} is next at ${pct(rows[1].v/tot,0)}.`+(sh>.5?' Revenue leans on one product, so attaching services is the growth lever here.':' The mix is balanced enough that no single product is a concentration risk.'));
+  table('t-mix',['Product line','Bookings','Share'],rows.map(x=>[x.p,fmtCr(x.v),pct(x.v/tot)]));
+}
+
+/* ---------- Coverage scatter (emphasis on under-covered sectors) ---------- */
+function renderCov(){
+  const wrap=d.getElementById('v-cov'),W=wrap.clientWidth;if(!W)return;
+  const {q}=st,pts=SECTORS.filter(x=>q==='All'||x.q===q).slice().sort((a,b)=>a.opp-b.opp);
+  const H=W<520?280:340,m={l:48,r:16,t:30,b:44};
+  const svg=fresh(wrap,W,H,'Scatter chart of sector opportunity versus coverage');
+  const nx=nice(Math.max(...SECTORS.map(x=>x.opp))*1.02),ny=nice(Math.max(...SECTORS.map(x=>x.cov))*1.05);
+  const X=v=>m.l+(W-m.l-m.r)*v/nx.max,Y=v=>H-m.b-(H-m.t-m.b)*v/ny.max;
+  for(let v=0;v<=ny.max+1e-9;v+=ny.step){el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),class:v?'gl':'ax'},svg);tx(svg,m.l-8,Y(v)+4,tickFmt(v),{class:'tick','text-anchor':'end'})}
+  for(let v=0;v<=nx.max+1e-9;v+=nx.step)tx(svg,X(v),H-m.b+18,tickFmt(v),{class:'tick','text-anchor':'middle'});
+  tx(svg,W-m.r,H-6,'Open opportunity (M credits) →',{class:'tick','text-anchor':'end'});
+  tx(svg,m.l-40,m.t-14,'↑ Coverage (starship-days / month)',{class:'tick'});
+  const xEnd=Math.min(nx.max,ny.max/MED);el('line',{x1:X(0),y1:Y(0),x2:X(xEnd),y2:Y(xEnd*MED),class:'ln s0'},svg);
+  const dots=pts.map(p=>({p,x:X(p.opp),y:Y(p.cov)}));
+  dots.filter(o=>!o.p.under).concat(dots.filter(o=>o.p.under)).forEach(o=>{o.c=el('circle',{cx:o.x,cy:o.y,r:6,class:'mk dot '+(o.p.under?'f2':'f0')},svg)});
+  const ring=el('circle',{r:10,fill:'none',class:'ln s0',visibility:'hidden'},svg);
+  interact(wrap,svg,dots.length,j=>{const o=dots[j];ring.setAttribute('cx',o.x);ring.setAttribute('cy',o.y);ring.setAttribute('visibility','visible');
+      tip(wrap,o.x,o.y,o.p.name+' · '+o.p.q,[{k:o.p.under?'s2':'s0',v:o.p.under?'Under-covered':'Covered in line',l:''},{v:fmtCr(o.p.opp),l:'open opportunity'},{v:Math.round(o.p.cov)+' days',l:'coverage / month'}])},
+    ()=>ring.setAttribute('visibility','hidden'),
+    (x,y)=>{let best=-1,bd=28*28;dots.forEach((o,j)=>{const dd=(o.x-x)**2+(o.y-y)**2;if(dd<bd){bd=dd;best=j}});return best});
+  const U=pts.filter(x=>x.under),oT=pts.reduce((a,x)=>a+x.opp,0),cT=pts.reduce((a,x)=>a+x.cov,0);
+  insight('i-cov',U.length?`${U.length} under-covered sector${U.length>1?'s hold':' holds'} ${pct(U.reduce((a,x)=>a+x.opp,0)/oT,0)} of open opportunity but get only ${pct(U.reduce((a,x)=>a+x.cov,0)/cT,0)} of starship coverage. Moving starship-days from the most over-covered sectors to these is the first territory move.`:'Every sector in this view is covered in line with its opportunity, so no territory changes are needed.');
+  table('t-cov',['Sector','Quadrant','Open opportunity','Coverage / month','Status'],pts.slice().sort((a,b)=>b.opp-a.opp).map(x=>[x.name,x.q,fmtCr(x.opp),Math.round(x.cov)+' days',x.under?'Under-covered':'Covered in line']));
+}
+
+/* ---------- Wire up ---------- */
+const all=()=>{renderKpis();renderLine();renderWf();renderMix();renderCov()};
+lab.querySelectorAll('input[name="lab-q"],input[name="lab-r"]').forEach(inp=>inp.addEventListener('change',()=>{
+  st.q=lab.querySelector('input[name="lab-q"]:checked').value;st.r=+lab.querySelector('input[name="lab-r"]:checked').value;all()}));
+const fns={'v-line':renderLine,'v-wf':renderWf,'v-mix':renderMix,'v-cov':renderCov},widths={};
+const ro=new ResizeObserver(es=>es.forEach(e=>{const id=e.target.id,w=Math.round(e.contentRect.width);if(w&&w!==widths[id]){widths[id]=w;fns[id]()}}));
+Object.keys(fns).forEach(id=>ro.observe(d.getElementById(id)));
+renderKpis();
+new ResizeObserver(()=>d.querySelectorAll('#lab-kpis svg').forEach((s,i)=>{const A=B[st.q];spark(s,i===0?A.act.slice(M-12,M):A.act.slice(M-12,M).map((v,k)=>1-Math.abs(v/A.fc[M-12+k]-1)))})).observe(d.getElementById('lab-kpis'));
 })();
 </script>
 </body>
