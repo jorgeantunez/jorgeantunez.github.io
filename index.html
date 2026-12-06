@@ -485,12 +485,12 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
 <section id="lab" aria-labelledby="lab-title">
   <div class="wrap">
     <div class="sh rv">
-      <div><span class="eyebrow">04 · Lab</span><h2 id="lab-title">Dashboards from the <em>final frontier</em></h2></div>
-      <p>The playbook I use at work (forecast post-mortems, price waterfalls, territory coverage, product mix), run on an invented Star Trek–themed dataset. Filter it, hover it, or tab through it.</p>
+      <div><span class="eyebrow">04 · Lab</span><h2 id="lab-title">Dashboards from a galaxy <em>far, far away</em></h2></div>
+      <p>The playbook I use at work (forecast post-mortems, price waterfalls, territory coverage, product mix), run on an invented Star Wars–themed dataset. Filter it, hover it, or tab through it.</p>
     </div>
     <div class="dash lab rv">
       <div class="dash-head">
-        <div><h3>Starfleet Commerce Office · Business review</h3><p>Dilithium and starship services across the four quadrants</p></div>
+        <div><h3>Galactic Trade Office · Business review</h3><p>Coaxium hyperfuel and starship services across four regions of the galaxy</p></div>
         <span class="sim">Simulated data</span>
       </div>
       <form class="filters" aria-label="Dashboard filters" onsubmit="return false">
@@ -498,12 +498,12 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
           <label><input type="radio" name="lab-r" value="12" checked><span>Last 12 months</span></label>
           <label><input type="radio" name="lab-r" value="24"><span>Last 24 months</span></label>
         </fieldset>
-        <fieldset class="seg"><legend class="sr-only">Quadrant</legend>
-          <label><input type="radio" name="lab-q" value="All" checked><span>All quadrants</span></label>
-          <label><input type="radio" name="lab-q" value="Alpha"><span>Alpha</span></label>
-          <label><input type="radio" name="lab-q" value="Beta"><span>Beta</span></label>
-          <label><input type="radio" name="lab-q" value="Gamma"><span>Gamma</span></label>
-          <label><input type="radio" name="lab-q" value="Delta"><span>Delta</span></label>
+        <fieldset class="seg"><legend class="sr-only">Region</legend>
+          <label><input type="radio" name="lab-q" value="All" checked><span>All regions</span></label>
+          <label><input type="radio" name="lab-q" value="Core"><span>Core Worlds</span></label>
+          <label><input type="radio" name="lab-q" value="Inner"><span>Inner Rim</span></label>
+          <label><input type="radio" name="lab-q" value="Mid"><span>Mid Rim</span></label>
+          <label><input type="radio" name="lab-q" value="Outer"><span>Outer Rim</span></label>
         </fieldset>
       </form>
       <div class="kpis" id="lab-kpis"></div>
@@ -517,7 +517,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
           <details class="tbl"><summary>View data table</summary><div class="tbl-wrap" id="t-line"></div></details>
         </article>
         <article class="panel">
-          <h4>Dilithium price waterfall</h4>
+          <h4>Coaxium price waterfall</h4>
           <p class="sub">Credits per unit, from list price to pocket price · simulated</p>
           <ul class="legend"><li><i class="sw bg1"></i>Price</li><li><i class="sw bg2"></i>Leakage</li></ul>
           <div class="viz" id="v-wf"><div class="tip" role="status" hidden></div></div>
@@ -532,7 +532,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
           <details class="tbl"><summary>View data table</summary><div class="tbl-wrap" id="t-mix"></div></details>
         </article>
         <article class="panel wide">
-          <h4>Starbase coverage by sector</h4>
+          <h4>Fleet coverage by sector</h4>
           <p class="sub">Open opportunity vs starship-days of coverage per month, one dot per sector · simulated</p>
           <ul class="legend"><li><i class="sw dt bg2"></i>Under-covered</li><li><i class="sw dt bg0"></i>Covered in line with opportunity</li><li><i class="sw ln bgax"></i>Fleet median coverage</li></ul>
           <div class="viz" id="v-cov"><div class="tip" role="status" hidden></div></div>
@@ -541,7 +541,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
         </article>
       </div>
       <noscript><p class="disclaimer">Turn on JavaScript to see the interactive dashboard.</p></noscript>
-      <p class="disclaimer">Fan-made demo with invented numbers. Star Trek and related names belong to their owners; this page isn’t affiliated with or endorsed by them.</p>
+      <p class="disclaimer">Fan-made demo with invented numbers. Star Wars and related names belong to their owners; this page isn’t affiliated with or endorsed by them.</p>
     </div>
   </div>
 </section>
@@ -693,7 +693,7 @@ const dlg=d.getElementById('cmdk'),q=d.getElementById('cmdk-q'),ul=d.getElementB
 const isMac=/Mac|iPhone|iPad|iPod/.test(navigator.platform||navigator.userAgent);
 d.querySelectorAll('.k-mod').forEach(e=>e.textContent=isMac?'⌘':'Ctrl ');
 const go=id=>()=>{const el=d.getElementById(id);el.scrollIntoView({behavior:reduce()?'auto':'smooth'});el.setAttribute('tabindex','-1');el.focus({preventScroll:true})};
-const acts=[['Impact','Section',go('impact')],['Selected work','Section',go('work')],['Case studies','Section',go('cases')],['Lab: Star Trek dashboards','Section',go('lab')],['Experience','Section',go('path')],['Toolkit','Section',go('skills')],['Contact','Section',go('contact')],
+const acts=[['Impact','Section',go('impact')],['Selected work','Section',go('work')],['Case studies','Section',go('cases')],['Lab: Star Wars dashboards','Section',go('lab')],['Experience','Section',go('path')],['Toolkit','Section',go('skills')],['Contact','Section',go('contact')],
   ['Email Jorge','Action',()=>{location.href='mailto:'+EMAIL}],['Copy email address','Action',copyEmail],['Open LinkedIn','Link',()=>open(LI,'_blank','noopener')],['Open GitHub','Link',()=>open(GH,'_blank','noopener')],['Print or save as PDF','Action',()=>setTimeout(()=>print(),200)]];
 let cur=0,shown=[];
 const mark=()=>{[...ul.children].forEach((li,i)=>li.setAttribute('aria-selected',shown.length?String(i===cur):'false'));if(shown.length){q.setAttribute('aria-activedescendant','ck-'+cur);ul.children[cur].scrollIntoView({block:'nearest'})}else q.removeAttribute('aria-activedescendant')};
@@ -756,22 +756,24 @@ if(cv&&cv.getContext){
 })();
 </script>
 <script>
-/* Lab dashboard: an invented, Star Trek-themed dataset. Every number below is simulated. */
+/* Lab dashboard: an invented, Star Wars-themed dataset. Every number below is simulated. */
 (()=>{
 const d=document,NS='http://www.w3.org/2000/svg',lab=d.getElementById('lab');
 if(!lab||!window.ResizeObserver)return;
 
 /* ---------- Simulated data (seeded, so it is the same on every visit) ---------- */
-let seed=2401;
+let seed=2401;/* seed kept so the numbers match earlier previews */
 const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const Q=['Alpha','Beta','Gamma','Delta'],M=24,F=6,SHOCK=[14,15];
-const MON=Array.from({length:M+F},(_,i)=>(2401+Math.floor(i/12))+'.'+String(i%12+1).padStart(2,'0'));
-const CFG={Alpha:{b:420,g:.012,v:.035},Beta:{b:260,g:.014,v:.045},Gamma:{b:150,g:.03,v:.06},Delta:{b:48,g:.05,v:.1}};
+const Q=['Core','Inner','Mid','Outer'],M=24,F=6,SHOCK=[14,15];
+const lc=t=>/^(Hutt|HoloNet)/.test(t)?t:t[0].toLowerCase()+t.slice(1);
+const NAME={Core:'Core Worlds',Inner:'Inner Rim',Mid:'Mid Rim',Outer:'Outer Rim'};
+const MON=Array.from({length:M+F},(_,i)=>(34+Math.floor(i/12))+'.'+String(i%12+1).padStart(2,'0'));
+const CFG={Core:{b:420,g:.012,v:.035},Inner:{b:260,g:.014,v:.045},Mid:{b:150,g:.03,v:.06},Outer:{b:48,g:.05,v:.1}};
 const B={};
 Q.forEach(q=>{const c=CFG[q],fc=[],act=[],half=[];
   for(let i=0;i<M+F;i++){
     const t=c.b*Math.pow(1+c.g,i)*(1+.06*Math.sin(i/12*2*Math.PI));fc.push(t);
-    if(i<M)act.push(t*((q==='Alpha'||q==='Beta')&&SHOCK.includes(i)?.86:1)*(1+(rnd()-.5)*2*c.v));
+    if(i<M)act.push(t*((q==='Core'||q==='Inner')&&SHOCK.includes(i)?.86:1)*(1+(rnd()-.5)*2*c.v));
     half.push(i<M?0:t*(c.v*1.3+.014*(i-M+1)));
   }
   B[q]={fc,act,half};
@@ -780,17 +782,17 @@ const sumOf=(k,n)=>Array.from({length:n},(_,i)=>Q.reduce((a,q)=>a+B[q][k][i],0))
 B.All={fc:sumOf('fc',M+F),act:sumOf('act',M),half:sumOf('half',M+F)};
 const total=(q,a,b)=>B[q].act.slice(a,b).reduce((x,y)=>x+y,0);
 
-const STEPS=[['Volume discounts','Volume'],['Broker commissions (Ferengi)','Brokers'],['Warp freight','Freight'],['Payment terms','Terms']];
-const LEAK={Alpha:[9,4,2,1],Beta:[11,5,3,1.5],Gamma:[13,9,6,2],Delta:[8,6,11,3]};
-const PROD=['Dilithium supply','Warp core service','Replicator licensing','Subspace relay bandwidth','Holodeck hours'];
-const MIX={Alpha:[.38,.22,.18,.12,.10],Beta:[.42,.24,.12,.14,.08],Gamma:[.55,.18,.08,.14,.05],Delta:[.61,.2,.04,.12,.03]};
+const STEPS=[['Volume discounts','Volume'],['Hutt cartel commissions','Cartels'],['Hyperspace freight','Freight'],['Payment terms','Terms']];
+const LEAK={Core:[9,4,2,1],Inner:[11,5,3,1.5],Mid:[13,9,6,2],Outer:[8,6,11,3]};
+const PROD=['Coaxium hyperfuel','Hyperdrive service','Droid licensing','HoloNet bandwidth','Bacta supply'];
+const MIX={Core:[.38,.22,.18,.12,.10],Inner:[.42,.24,.12,.14,.08],Mid:[.55,.18,.08,.14,.05],Outer:[.61,.2,.04,.12,.03]};
 const weights=r=>Object.fromEntries(Q.map(q=>[q,total(q,M-r,M)]));
 const leakFor=(q,r)=>{if(q!=='All')return LEAK[q];const w=weights(r),W=Q.reduce((a,x)=>a+w[x],0);return STEPS.map((_,j)=>Q.reduce((a,x)=>a+LEAK[x][j]*w[x],0)/W)};
 const mixFor=(q,r)=>{if(q!=='All'){const t=total(q,M-r,M);return MIX[q].map(m=>m*t)}const w=weights(r);return PROD.map((_,j)=>Q.reduce((a,x)=>a+MIX[x][j]*w[x],0))};
 
-const SECTORS=[],used=new Set([1]),COUNT={Alpha:12,Beta:9,Gamma:7,Delta:4},UNDER={Alpha:.12,Beta:.2,Gamma:.45,Delta:.5};
+const SECTORS=[],used=new Set([1]),COUNT={Core:12,Inner:9,Mid:7,Outer:4},UNDER={Core:.12,Inner:.2,Mid:.45,Outer:.5};
 Q.forEach(q=>{for(let k=0;k<COUNT[q];k++){
-  let n=1;if(!(q==='Alpha'&&k===0)){do{n=2+Math.floor(rnd()*997)}while(used.has(n));used.add(n)}
+  let n=1;if(!(q==='Core'&&k===0)){do{n=2+Math.floor(rnd()*997)}while(used.has(n));used.add(n)}
   const opp=20+Math.pow(rnd(),1.5)*220,under=rnd()<UNDER[q];
   SECTORS.push({name:'Sector '+String(n).padStart(3,'0'),q,opp,cov:opp*.55*(under?.3+rnd()*.15:.8+rnd()*.45)});
 }});
@@ -869,7 +871,7 @@ function renderLine(){
   const wrap=d.getElementById('v-line'),W=wrap.clientWidth;if(!W)return;
   const {q,r}=st,A=B[q],i0=M-r,n=r+F,idx=Array.from({length:n},(_,k)=>i0+k);
   const H=W<520?250:310,m={l:52,r:W<520?14:76,t:18,b:30};
-  const svg=fresh(wrap,W,H,'Line chart of monthly bookings, actual versus forecast, for '+(q==='All'?'all quadrants':q+' quadrant'));
+  const svg=fresh(wrap,W,H,'Line chart of monthly bookings, actual versus forecast, for '+(q==='All'?'all regions':NAME[q]));
   const hi=Math.max(...idx.map(i=>Math.max(A.fc[i]+A.half[i],i<M?A.act[i]:0))),lo=Math.min(...idx.map(i=>Math.min(A.fc[i]-A.half[i],i<M?A.act[i]:Infinity)));
   const ny=nice((hi-lo)*1.15),y0=Math.max(0,Math.floor((lo-(hi-lo)*.08)/ny.step)*ny.step),y1=Math.ceil(hi*1.02/ny.step)*ny.step;
   const X=k=>m.l+(W-m.l-m.r)*k/(n-1),Y=v=>H-m.b-(H-m.t-m.b)*(v-y0)/(y1-y0);
@@ -887,14 +889,14 @@ function renderLine(){
       d2.setAttribute('cx',X(k));d2.setAttribute('cy',Y(A.fc[i]));
       if(i<M){d1.style.display='';d1.setAttribute('cx',X(k));d1.setAttribute('cy',Y(A.act[i]));rows.push({k:'s1',v:fmtCr(A.act[i]),l:'Actual'},{k:'s2',v:fmtCr(A.fc[i]),l:'Forecast (backtest)'},{v:sgn(A.act[i]/A.fc[i]-1),l:'Actual vs forecast'})}
       else{d1.style.display='none';rows.push({k:'s2',v:fmtCr(A.fc[i]),l:'Forecast'},{k:'band',v:fmtCr(A.fc[i]-A.half[i])+' – '+fmtCr(A.fc[i]+A.half[i]),l:'Range'})}
-      tip(wrap,X(k),Y(Math.max(A.fc[i]+A.half[i],i<M?A.act[i]:0)),'Stardate '+MON[i],rows)},
+      tip(wrap,X(k),Y(Math.max(A.fc[i]+A.half[i],i<M?A.act[i]:0)),'Month '+MON[i]+' ABY',rows)},
     ()=>ch.setAttribute('visibility','hidden'),
     x=>Math.max(0,Math.min(n-1,Math.round((x-m.l)/(W-m.l-m.r)*(n-1)))));
   const errs=idx.filter(i=>i<M).map(i=>({i,e:A.act[i]/A.fc[i]-1})),mape=errs.reduce((a,x)=>a+Math.abs(x.e),0)/errs.length,worst=errs.reduce((a,x)=>Math.abs(x.e)>Math.abs(a.e)?x:a);
   const g=A.fc.slice(M,M+F).reduce((a,b)=>a+b,0)/A.act.slice(M-F,M).reduce((a,b)=>a+b,0)-1;
-  const shock=SHOCK.includes(worst.i)&&q!=='Gamma'&&q!=='Delta';
-  insight('i-line',`Backtest error (MAPE) is ${pct(mape)} over ${r} months. The biggest miss was ${MON[worst.i]} at ${sgn(worst.e)}`+(shock?', when the Neutral Zone shipping disruption hit, which the model had no signal for. The post-mortem adds a disruption flag as a model input.':'. Misses look like noise rather than bias, so the model stays as is this cycle.')+` The next 6 months are forecast at ${sgn(g)} vs the last 6.`);
-  table('t-line',['Stardate','Actual','Forecast','Actual vs forecast / range'],idx.map(i=>[MON[i],i<M?fmtCr(A.act[i]):'–',fmtCr(A.fc[i]),i<M?sgn(A.act[i]/A.fc[i]-1):fmtCr(A.fc[i]-A.half[i])+' – '+fmtCr(A.fc[i]+A.half[i])]));
+  const shock=SHOCK.includes(worst.i)&&q!=='Mid'&&q!=='Outer';
+  insight('i-line',`Backtest error (MAPE) is ${pct(mape)} over ${r} months. The biggest miss was ${MON[worst.i]} at ${sgn(worst.e)}`+(shock?', when the Trade Federation blockade hit, which the model had no signal for. The post-mortem adds a blockade flag as a model input.':'. Misses look like noise rather than bias, so the model stays as is this cycle.')+` The next 6 months are forecast at ${sgn(g)} vs the last 6.`);
+  table('t-line',['Month (ABY)','Actual','Forecast','Actual vs forecast / range'],idx.map(i=>[MON[i],i<M?fmtCr(A.act[i]):'–',fmtCr(A.fc[i]),i<M?sgn(A.act[i]/A.fc[i]-1):fmtCr(A.fc[i]-A.half[i])+' – '+fmtCr(A.fc[i]+A.half[i])]));
 }
 
 /* ---------- Price waterfall ---------- */
@@ -920,7 +922,7 @@ function renderWf(){
     ()=>marks.forEach(mk=>mk.classList.remove('hot')),
     x=>Math.floor((x-m.l)/slot));
   const big=lk.indexOf(Math.max(...lk));
-  insight('i-wf',`${(100-pocket).toFixed(1)}% of list price leaks away before it reaches the pocket. The biggest lever is ${STEPS[big][0].toLowerCase()}, at ${lk[big].toFixed(1)} credits per unit`+(STEPS[big][1]==='Freight'?': warp freight to the frontier costs more than the discounts do.':'.'));
+  insight('i-wf',`${(100-pocket).toFixed(1)}% of list price leaks away before it reaches the pocket. The biggest lever is ${lc(STEPS[big][0])}, at ${lk[big].toFixed(1)} credits per unit`+(STEPS[big][1]==='Freight'?': hyperspace freight to the Outer Rim costs more than the discounts do.':'.'));
   table('t-wf',['Step','Credits per unit','Share of list'],items.map(it=>[it.n,it.d!=null?'−'+Math.abs(it.d).toFixed(1):it.to.toFixed(1),pct((it.d!=null?Math.abs(it.d):it.to)/100)]));
 }
 
@@ -939,7 +941,7 @@ function renderMix(){
     ()=>marks.forEach(mk=>mk.classList.remove('hot')),
     (x,y)=>Math.floor(y/rh));
   const top=rows[0],sh=top.v/tot;
-  insight('i-mix',`${top.p} is ${pct(sh,0)} of bookings, and ${rows[1].p.toLowerCase()} is next at ${pct(rows[1].v/tot,0)}.`+(sh>.5?' Revenue leans on one product, so attaching services is the growth lever here.':' The mix is balanced enough that no single product is a concentration risk.'));
+  insight('i-mix',`${top.p} is ${pct(sh,0)} of bookings, and ${lc(rows[1].p)} is next at ${pct(rows[1].v/tot,0)}.`+(sh>.5?' Revenue leans on one product, so attaching services is the growth lever here.':' The mix is balanced enough that no single product is a concentration risk.'));
   table('t-mix',['Product line','Bookings','Share'],rows.map(x=>[x.p,fmtCr(x.v),pct(x.v/tot)]));
 }
 
@@ -960,12 +962,12 @@ function renderCov(){
   dots.filter(o=>!o.p.under).concat(dots.filter(o=>o.p.under)).forEach(o=>{o.c=el('circle',{cx:o.x,cy:o.y,r:6,class:'mk dot '+(o.p.under?'f2':'f0')},svg)});
   const ring=el('circle',{r:10,fill:'none',class:'ln s0',visibility:'hidden'},svg);
   interact(wrap,svg,dots.length,j=>{const o=dots[j];ring.setAttribute('cx',o.x);ring.setAttribute('cy',o.y);ring.setAttribute('visibility','visible');
-      tip(wrap,o.x,o.y,o.p.name+' · '+o.p.q,[{k:o.p.under?'s2':'s0',v:o.p.under?'Under-covered':'Covered in line',l:''},{v:fmtCr(o.p.opp),l:'open opportunity'},{v:Math.round(o.p.cov)+' days',l:'coverage / month'}])},
+      tip(wrap,o.x,o.y,o.p.name+' · '+NAME[o.p.q],[{k:o.p.under?'s2':'s0',v:o.p.under?'Under-covered':'Covered in line',l:''},{v:fmtCr(o.p.opp),l:'open opportunity'},{v:Math.round(o.p.cov)+' days',l:'coverage / month'}])},
     ()=>ring.setAttribute('visibility','hidden'),
     (x,y)=>{let best=-1,bd=28*28;dots.forEach((o,j)=>{const dd=(o.x-x)**2+(o.y-y)**2;if(dd<bd){bd=dd;best=j}});return best});
   const U=pts.filter(x=>x.under),oT=pts.reduce((a,x)=>a+x.opp,0),cT=pts.reduce((a,x)=>a+x.cov,0);
   insight('i-cov',U.length?`${U.length} under-covered sector${U.length>1?'s hold':' holds'} ${pct(U.reduce((a,x)=>a+x.opp,0)/oT,0)} of open opportunity but get only ${pct(U.reduce((a,x)=>a+x.cov,0)/cT,0)} of starship coverage. Moving starship-days from the most over-covered sectors to these is the first territory move.`:'Every sector in this view is covered in line with its opportunity, so no territory changes are needed.');
-  table('t-cov',['Sector','Quadrant','Open opportunity','Coverage / month','Status'],pts.slice().sort((a,b)=>b.opp-a.opp).map(x=>[x.name,x.q,fmtCr(x.opp),Math.round(x.cov)+' days',x.under?'Under-covered':'Covered in line']));
+  table('t-cov',['Sector','Region','Open opportunity','Coverage / month','Status'],pts.slice().sort((a,b)=>b.opp-a.opp).map(x=>[x.name,NAME[x.q],fmtCr(x.opp),Math.round(x.cov)+' days',x.under?'Under-covered':'Covered in line']));
 }
 
 /* ---------- Wire up ---------- */
