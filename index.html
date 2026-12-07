@@ -521,7 +521,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
   <div class="wrap">
     <div class="sh rv">
       <div><span class="eyebrow">04 · Lab</span><h2 id="lab-title">Dashboards from a galaxy <em>far, far away</em></h2></div>
-      <p>The playbook I use at work (forecast post-mortems, price waterfalls, territory coverage, product mix), run on an invented Star Wars–themed dataset. Filter it, hover it, tab through it, or <a href="#reports">build your own report</a>.</p>
+      <p>A fictional company, a real playbook: the forecast post-mortems, price waterfalls, territory coverage and product-mix analysis I use at work, run on an invented Star Wars–themed dataset. Filter it, hover it, tab through it, or <a href="#reports">build your own report</a>.</p>
     </div>
     <div class="dash lab rv">
       <div class="dash-head">
@@ -545,7 +545,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
       <div class="panels">
         <article class="panel wide">
           <h4>Bookings: actual vs forecast</h4>
-          <p class="sub">Monthly bookings in millions of credits, with the forecast’s range shaded · simulated</p>
+          <p class="sub">Monthly bookings in millions of dollars, with the forecast’s range shaded · simulated</p>
           <ul class="legend"><li><i class="sw ln bg1"></i>Actual</li><li><i class="sw ln bg2"></i>Forecast</li><li><i class="sw bgband"></i>Forecast range</li></ul>
           <div class="viz" id="v-line"><div class="tip" role="status" hidden></div></div>
           <p class="insight" id="i-line"></p>
@@ -553,7 +553,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
         </article>
         <article class="panel">
           <h4>Kyber crystal price waterfall</h4>
-          <p class="sub">Credits per unit, from list price to pocket price · simulated</p>
+          <p class="sub">Dollars per unit, from a $100 list price to pocket price · simulated</p>
           <ul class="legend"><li><i class="sw bg1"></i>Price</li><li><i class="sw bg2"></i>Leakage</li></ul>
           <div class="viz" id="v-wf"><div class="tip" role="status" hidden></div></div>
           <p class="insight" id="i-wf"></p>
@@ -561,15 +561,15 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
         </article>
         <article class="panel">
           <h4>Bookings by product line</h4>
-          <p class="sub">Millions of credits in the selected range · simulated</p>
+          <p class="sub">Millions of dollars in the selected range · simulated</p>
           <div class="viz" id="v-mix"><div class="tip" role="status" hidden></div></div>
           <p class="insight" id="i-mix"></p>
           <details class="tbl"><summary>View data table</summary><div class="tbl-wrap" id="t-mix"></div></details>
         </article>
         <article class="panel wide">
-          <h4>Fleet coverage by spaceport</h4>
-          <p class="sub">Open opportunity vs starship-days of coverage per month, one dot per spaceport · simulated</p>
-          <ul class="legend"><li><i class="sw dt bg2"></i>Under-covered</li><li><i class="sw dt bg0"></i>Covered in line with opportunity</li><li><i class="sw ln bgax"></i>Fleet median coverage</li></ul>
+          <h4>Sales coverage by territory</h4>
+          <p class="sub">Open pipeline vs rep-days of coverage per month, one dot per territory (each named for a spaceport) · simulated</p>
+          <ul class="legend"><li><i class="sw dt bg2"></i>Under-covered</li><li><i class="sw dt bg0"></i>Covered in line with pipeline</li><li><i class="sw ln bgax"></i>Median coverage</li></ul>
           <div class="viz" id="v-cov"><div class="tip" role="status" hidden></div></div>
           <p class="insight" id="i-cov"></p>
           <details class="tbl"><summary>View data table</summary><div class="tbl-wrap" id="t-cov"></div></details>
@@ -865,7 +865,7 @@ if(!lab||!window.ResizeObserver)return;
 let seed=2401;/* seed kept so the numbers match earlier previews */
 const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const Q=['Core','Inner','Mid','Outer'],M=24,F=6,SHOCK=[14,15];
-const lc=t=>/^(Jabba|X-wing)/.test(t)?t:t[0].toLowerCase()+t.slice(1);
+const lc=t=>/^(X-wing)/.test(t)?t:t[0].toLowerCase()+t.slice(1);
 const NAME={Core:'Coruscant',Inner:'Naboo',Mid:'Bespin',Outer:'Tatooine'};
 const MON=Array.from({length:M+F},(_,i)=>'Y'+(1+Math.floor(i/12))+'-'+String(i%12+1).padStart(2,'0'));
 const CFG={Core:{b:420,g:.012,v:.035},Inner:{b:260,g:.014,v:.045},Mid:{b:150,g:.03,v:.06},Outer:{b:48,g:.05,v:.1}};
@@ -882,7 +882,7 @@ const sumOf=(k,n)=>Array.from({length:n},(_,i)=>Q.reduce((a,q)=>a+B[q][k][i],0))
 B.All={fc:sumOf('fc',M+F),act:sumOf('act',M),half:sumOf('half',M+F)};
 const total=(q,a,b)=>B[q].act.slice(a,b).reduce((x,y)=>x+y,0);
 
-const STEPS=[['Volume discounts','Volume'],["Jabba's cut",'Jabba'],['Hyperspace freight','Freight'],['Payment terms','Terms']];
+const STEPS=[['Volume discounts','Volume'],['Partner commissions','Partners'],['Freight','Freight'],['Payment terms','Terms']];
 const LEAK={Core:[9,4,2,1],Inner:[11,5,3,1.5],Mid:[13,9,6,2],Outer:[8,6,11,3]};
 const PROD=['Kyber crystals','Hyperdrive repairs','Astromech droids','X-wing parts','Blue milk'];
 const MIX={Core:[.38,.22,.18,.12,.10],Inner:[.42,.24,.12,.14,.08],Mid:[.55,.18,.08,.14,.05],Outer:[.61,.2,.04,.12,.03]};
@@ -900,7 +900,7 @@ const ratios=SECTORS.map(x=>x.cov/x.opp).sort((a,b)=>a-b),MED=ratios[Math.floor(
 SECTORS.forEach(x=>x.under=x.cov/x.opp<MED*.6);
 
 /* ---------- Helpers ---------- */
-const fmtCr=v=>v>=1000?(v/1000).toFixed(1)+'B cr':Math.round(v)+'M cr';
+const fmtCr=v=>v>=1000?'$'+(v/1000).toFixed(1)+'B':'$'+Math.round(v)+'M';
 const pct=(v,dp=1)=>(v*100).toFixed(dp)+'%';
 const sgn=(v,dp=1)=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(dp)+'%';
 const nice=max=>{const raw=max/4,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p,step=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;return{step,max:Math.ceil(max/step)*step}};
@@ -953,7 +953,7 @@ function renderKpis(){
     {l:'Bookings',v:fmtCr(book),dl:{v:yoy,t:' vs prior 12 months'},sp:A.act.slice(M-12,M)},
     {l:'Pocket price',v:pct(1-leak/100),note:'of list price kept after leakage'},
     {l:'Forecast accuracy',v:pct(accNow),dl:accPrev==null?null:{v:accNow-accPrev,t:' pts vs prior 12 months',pts:true},note:accPrev==null?'1 − MAPE, last 24 months':null,sp:A.act.slice(M-12,M).map((v,i)=>1-Math.abs(v/A.fc[M-12+i]-1))},
-    {l:'Opportunity covered',v:pct(oppOk/oppAll,0),note:nUnder+' of '+secs.length+' spaceports under-covered'}];
+    {l:'Pipeline covered',v:pct(oppOk/oppAll,0),note:nUnder+' of '+secs.length+' spaceports under-covered'}];
   box.textContent='';
   tiles.forEach(t=>{const k=d.createElement('div');k.className='kpi';
     const l=d.createElement('span');l.className='l';l.textContent=t.l;const v=d.createElement('span');v.className='v';v.textContent=t.v;k.append(l,v);
@@ -1018,12 +1018,12 @@ function renderWf(){
     tx(svg,cx(j),H-m.b+18+(tight&&j%2?16:0),it.s,{class:'tick','text-anchor':'middle'});
   });
   interact(wrap,svg,items.length,j=>{marks.forEach((mk,k)=>mk.classList.toggle('hot',k===j));const it=items[j];
-      tip(wrap,cx(j),Y(it.to),it.n,it.d!=null?[{k:'s2',v:'−'+Math.abs(it.d).toFixed(1)+' cr',l:'per unit'},{v:pct(Math.abs(it.d)/100),l:'of list price'}]:[{k:'s1',v:it.to.toFixed(1)+' cr',l:'per unit'},{v:pct(it.to/100),l:'of list price'}])},
+      tip(wrap,cx(j),Y(it.to),it.n,it.d!=null?[{k:'s2',v:'−$'+Math.abs(it.d).toFixed(1),l:'per unit'},{v:pct(Math.abs(it.d)/100),l:'of list price'}]:[{k:'s1',v:'$'+it.to.toFixed(1),l:'per unit'},{v:pct(it.to/100),l:'of list price'}])},
     ()=>marks.forEach(mk=>mk.classList.remove('hot')),
     x=>Math.floor((x-m.l)/slot));
   const big=lk.indexOf(Math.max(...lk));
-  insight('i-wf',`${(100-pocket).toFixed(1)}% of list price leaks away before it reaches the pocket. The biggest lever is ${lc(STEPS[big][0])}, at ${lk[big].toFixed(1)} credits per unit`+(STEPS[big][1]==='Freight'?': hyperspace freight out to Tatooine costs more than the discounts do.':'.'));
-  table('t-wf',['Step','Credits per unit','Share of list'],items.map(it=>[it.n,it.d!=null?'−'+Math.abs(it.d).toFixed(1):it.to.toFixed(1),pct((it.d!=null?Math.abs(it.d):it.to)/100)]));
+  insight('i-wf',`${(100-pocket).toFixed(1)}% of list price leaks away before it reaches the pocket. The biggest lever is ${lc(STEPS[big][0])}, at $${lk[big].toFixed(1)} per unit`+(STEPS[big][1]==='Freight'?': shipping out to Tatooine costs more than the discounts do.':'.'));
+  table('t-wf',['Step','$ per unit','Share of list'],items.map(it=>[it.n,it.d!=null?'−'+Math.abs(it.d).toFixed(1):it.to.toFixed(1),pct((it.d!=null?Math.abs(it.d):it.to)/100)]));
 }
 
 /* ---------- Product mix (ranked bars) ---------- */
@@ -1050,24 +1050,24 @@ function renderCov(){
   const wrap=d.getElementById('v-cov'),W=wrap.clientWidth;if(!W)return;
   const {q}=st,pts=SECTORS.filter(x=>q==='All'||x.q===q).slice().sort((a,b)=>a.opp-b.opp);
   const H=W<520?280:340,m={l:48,r:16,t:30,b:44};
-  const svg=fresh(wrap,W,H,'Scatter chart of spaceport opportunity versus coverage');
+  const svg=fresh(wrap,W,H,'Scatter chart of territory pipeline versus coverage');
   const nx=nice(Math.max(...SECTORS.map(x=>x.opp))*1.02),ny=nice(Math.max(...SECTORS.map(x=>x.cov))*1.05);
   const X=v=>m.l+(W-m.l-m.r)*v/nx.max,Y=v=>H-m.b-(H-m.t-m.b)*v/ny.max;
   for(let v=0;v<=ny.max+1e-9;v+=ny.step){el('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),class:v?'gl':'ax'},svg);tx(svg,m.l-8,Y(v)+4,tickFmt(v),{class:'tick','text-anchor':'end'})}
   for(let v=0;v<=nx.max+1e-9;v+=nx.step)tx(svg,X(v),H-m.b+18,tickFmt(v),{class:'tick','text-anchor':'middle'});
-  tx(svg,W-m.r,H-6,'Open opportunity (M credits) →',{class:'tick','text-anchor':'end'});
-  tx(svg,m.l-40,m.t-14,'↑ Coverage (starship-days / month)',{class:'tick'});
+  tx(svg,W-m.r,H-6,'Open pipeline ($M) →',{class:'tick','text-anchor':'end'});
+  tx(svg,m.l-40,m.t-14,'↑ Coverage (rep-days / month)',{class:'tick'});
   const xEnd=Math.min(nx.max,ny.max/MED);el('line',{x1:X(0),y1:Y(0),x2:X(xEnd),y2:Y(xEnd*MED),class:'ln s0'},svg);
   const dots=pts.map(p=>({p,x:X(p.opp),y:Y(p.cov)}));
   dots.filter(o=>!o.p.under).concat(dots.filter(o=>o.p.under)).forEach(o=>{o.c=el('circle',{cx:o.x,cy:o.y,r:6,class:'mk dot '+(o.p.under?'f2':'f0')},svg)});
   const ring=el('circle',{r:10,fill:'none',class:'ln s0',visibility:'hidden'},svg);
   interact(wrap,svg,dots.length,j=>{const o=dots[j];ring.setAttribute('cx',o.x);ring.setAttribute('cy',o.y);ring.setAttribute('visibility','visible');
-      tip(wrap,o.x,o.y,o.p.name+' · '+NAME[o.p.q],[{k:o.p.under?'s2':'s0',v:o.p.under?'Under-covered':'Covered in line',l:''},{v:fmtCr(o.p.opp),l:'open opportunity'},{v:Math.round(o.p.cov)+' days',l:'coverage / month'}])},
+      tip(wrap,o.x,o.y,o.p.name+' · '+NAME[o.p.q],[{k:o.p.under?'s2':'s0',v:o.p.under?'Under-covered':'Covered in line',l:''},{v:fmtCr(o.p.opp),l:'open pipeline'},{v:Math.round(o.p.cov)+' days',l:'coverage / month'}])},
     ()=>ring.setAttribute('visibility','hidden'),
     (x,y)=>{let best=-1,bd=28*28;dots.forEach((o,j)=>{const dd=(o.x-x)**2+(o.y-y)**2;if(dd<bd){bd=dd;best=j}});return best});
   const U=pts.filter(x=>x.under),oT=pts.reduce((a,x)=>a+x.opp,0),cT=pts.reduce((a,x)=>a+x.cov,0);
-  insight('i-cov',U.length?`${U.length} under-covered spaceport${U.length>1?'s hold':' holds'} ${pct(U.reduce((a,x)=>a+x.opp,0)/oT,0)} of open opportunity but get only ${pct(U.reduce((a,x)=>a+x.cov,0)/cT,0)} of starship coverage. Moving starship-days from the most over-covered spaceports to these is the first territory move.`:'Every spaceport in this view is covered in line with its opportunity, so no territory changes are needed.');
-  table('t-cov',['Spaceport','Planet','Open opportunity','Coverage / month','Status'],pts.slice().sort((a,b)=>b.opp-a.opp).map(x=>[x.name,NAME[x.q],fmtCr(x.opp),Math.round(x.cov)+' days',x.under?'Under-covered':'Covered in line']));
+  insight('i-cov',U.length?`${U.length} under-covered spaceport${U.length>1?'s hold':' holds'} ${pct(U.reduce((a,x)=>a+x.opp,0)/oT,0)} of open pipeline but get only ${pct(U.reduce((a,x)=>a+x.cov,0)/cT,0)} of rep capacity. Moving rep-days from the most over-covered spaceports to these is the first territory move.`:'Every spaceport in this view is covered in line with its pipeline, so no territory changes are needed.');
+  table('t-cov',['Spaceport','Planet','Open pipeline','Coverage / month','Status'],pts.slice().sort((a,b)=>b.opp-a.opp).map(x=>[x.name,NAME[x.q],fmtCr(x.opp),Math.round(x.cov)+' days',x.under?'Under-covered':'Covered in line']));
 }
 
 /* ---------- Report builder: ad hoc reports on the same simulated data ---------- */
@@ -1104,12 +1104,12 @@ const DS={
         varp:{l:'Variance %',div:1,f:rs=>{const a=withAct(rs);return a.length?sum(a,r=>r.act-r.fc)/sum(a,r=>r.fc):null},fmt:v=>Math.abs(v)<5e-4?'0.0%':sgn(v),tick:pTick},
         share:{l:'Share of actual bookings',add:1,f:(rs,all)=>{const a=withAct(rs),t=sum(withAct(all),r=>r.act);return a.length&&t?sum(a,r=>r.act)/t:null},fmt:v=>pct(v),tick:pTick}}},
   pricing:{l:'Pricing',rows:PR,dims:['planet','step'],def:{rows:'planet',cols:'',ms:['leak','pocket']},
-    ms:{leak:{l:'Leakage (cr per unit)',f:leakOf,fmt:v=>v.toFixed(1)+' cr',tick:v=>v.toFixed(0)},
+    ms:{leak:{l:'Leakage ($ per $100 of list)',f:leakOf,fmt:v=>'$'+v.toFixed(1),tick:v=>v.toFixed(0)},
         pocket:{l:'Pocket price (% of list)',f:rs=>new Set(rs.map(r=>r.step)).size===STEPS.length?1-leakOf(rs)/100:null,fmt:v=>pct(v),tick:pTick}}},
   coverage:{l:'Coverage',rows:CV,dims:['planet','status','spaceport'],def:{rows:'planet',cols:'',ms:['opp','ratio','under']},
-    ms:{opp:{l:'Open opportunity',add:1,f:rs=>sum(rs,r=>r.opp),fmt:cr,tick:tickFmt},
-        cov:{l:'Coverage (starship-days / month)',add:1,f:rs=>sum(rs,r=>r.cov),fmt:v=>Math.round(v).toLocaleString('en-US')+' days',tick:tickFmt},
-        ratio:{l:'Days per M credits of opportunity',f:rs=>{const o=sum(rs,r=>r.opp);return o?sum(rs,r=>r.cov)/o:null},fmt:v=>v.toFixed(2),tick:v=>v.toFixed(1)},
+    ms:{opp:{l:'Open pipeline',add:1,f:rs=>sum(rs,r=>r.opp),fmt:cr,tick:tickFmt},
+        cov:{l:'Coverage (rep-days / month)',add:1,f:rs=>sum(rs,r=>r.cov),fmt:v=>Math.round(v).toLocaleString('en-US')+' days',tick:tickFmt},
+        ratio:{l:'Rep-days per $1M of pipeline',f:rs=>{const o=sum(rs,r=>r.opp);return o?sum(rs,r=>r.cov)/o:null},fmt:v=>v.toFixed(2),tick:v=>v.toFixed(1)},
         n:{l:'Spaceports',add:1,f:rs=>rs.length,fmt:v=>String(v),tick:v=>String(Math.round(v))},
         under:{l:'Under-covered spaceports',add:1,f:rs=>sum(rs,r=>r.status),fmt:v=>String(v),tick:v=>String(Math.round(v))}}}};
 const PRESETS=[
@@ -1197,7 +1197,7 @@ function render(){
       else if(v==null){c.textContent='—';c.className='na'}else{c.textContent=fmts[i-1](v);if(c.textContent.startsWith('−'))c.className='neg'}tr.append(c)});tag.append(tr)};
   const tb=d.createElement('tbody');body.forEach(r=>row(r,tb));t.append(tb);
   const tf=d.createElement('tfoot');row(tot,tf);t.append(tf);box.append(t);
-  const unit=m=>m.fmt===cr||m.fmt===crS?' (M cr)':m.tick===pTick?' (ratio)':'';
+  const unit=m=>m.fmt===cr||m.fmt===crS?' ($M)':m.tick===pTick?' (ratio)':'';
   OUT.csv=[[head[0]].concat(C?head.slice(1).map(h=>h+unit(m0)):ms.map(k=>ds.ms[k].l+unit(ds.ms[k])))].concat(body,[tot]);
   $('rb-meta').textContent=`${g.length} row${g.length>1?'s':''} from ${rows.length} source record${rows.length>1?'s':''}`+(S.ds==='bookings'&&b>=M?' · Actuals end at '+MON[M-1]+'; later months have forecast only.':'');
   insightRb();
