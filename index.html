@@ -312,7 +312,7 @@ html:not(.js) .rb-grid{display:none}
 .rb-presets button:hover,.rb-btn:hover{border-color:var(--ink)}
 .rb-presets button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rb-presets button:focus-visible,.rb-btn:focus-visible,.rb select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.rb-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;align-items:start}
+.rb-grid{display:grid;grid-template-columns:370px minmax(0,1fr);gap:14px;align-items:start}
 .rb-ctl{flex-direction:column;gap:16px}
 .rb-f{display:block;margin:0;padding:0;border:0;min-width:0}
 .rb-f legend,.rb-f>span{display:block;margin:0 0 6px;padding:0;font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
@@ -335,6 +335,55 @@ html:not(.js) .rb-grid{display:none}
 .rb-empty{padding:40px 0;color:var(--mute);text-align:center}
 @media (max-width:1000px){.rb-grid{grid-template-columns:minmax(0,1fr)}}
 @media print{.rb-presets,.rb-ctl{display:none!important}.rb-grid{display:block}}
+
+.rb-left{display:flex;flex-direction:column;gap:14px;min-width:0}
+.rb-chat{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.rb-chat-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.rb-chat-h>div{flex:1 1 150px;min-width:0}
+.rb-chat-h b{display:block;font-size:14px}.rb-chat-h small{display:block;font-size:12px;color:var(--mute)}
+.rb-av{flex:none;display:flex;align-items:flex-end;justify-content:center;gap:2px;width:30px;height:30px;padding:7px;border-radius:9px;background:var(--c1)}
+.rb-av i{width:4px;border-radius:2px;background:#fff}.rb-av i:nth-child(1){height:7px}.rb-av i:nth-child(2){height:12px}.rb-av i:nth-child(3){height:16px}
+.rb-conn{margin-left:auto;display:flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;font:600 11px var(--mono);color:var(--mute);white-space:nowrap}
+.rb-conn i{width:7px;height:7px;border-radius:50%;background:var(--up)}
+.rb-log{height:430px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.rb-log:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.rb-msg{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.rb-msg p{margin:0}
+.rb-msg.me{align-self:flex-end;max-width:85%;padding:9px 14px;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.rb-msg.ai{max-width:100%}
+.rb-who{display:block;margin-bottom:4px;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.rb-tool{margin:2px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font:12px/1.4 var(--mono)}
+.rb-tool summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:8px 10px;cursor:pointer;list-style:none}
+.rb-tool summary::-webkit-details-marker{display:none}
+.rb-tool summary::after{content:'›';font:700 15px/1 var(--sans);color:var(--mute);transition:transform .2s}
+.rb-tool details[open]>summary::after{transform:rotate(90deg)}
+.rb-tool summary:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-radius:9px}
+.rb-tn{font-weight:700;color:var(--ink);white-space:nowrap}.rb-ts{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-st{margin-left:auto;color:var(--mute);white-space:nowrap}
+.rb-tool[data-state="done"] .rb-st{color:var(--up)}
+.rb-ti{flex:none;width:13px;height:13px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.rb-tool[data-state="run"] .rb-ti{animation:rbspin .8s linear infinite}.rb-cur::after{animation:rbblink 1s steps(1) infinite}}
+.rb-tool[data-state="done"] .rb-ti{border-color:var(--up);background:var(--up)}
+@keyframes rbspin{to{transform:rotate(360deg)}}@keyframes rbblink{50%{opacity:0}}
+.rb-tool pre{margin:0;padding:10px 12px;border-top:1px solid var(--line);overflow-x:auto;color:var(--mute);white-space:pre;font:12px/1.5 var(--mono)}
+.rb-cur::after{content:'▍';margin-left:1px;color:var(--accent)}
+.rb-view{display:none;margin-top:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 13px var(--sans);cursor:pointer}
+.rb-sugg{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 10px;border-top:1px solid var(--line);scrollbar-width:thin}
+.rb-sugg button{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 12.5px var(--sans);cursor:pointer}
+.rb-sugg button:hover{border-color:var(--ink)}
+.rb-sugg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.rb-ask{display:flex;align-items:center;gap:8px;margin:0 16px 16px;padding:6px 6px 6px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.rb-ask:focus-within{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+.rb-ask input{flex:1;min-width:0;padding:8px 0;border:0;background:none;color:var(--ink);font:500 15px var(--sans);outline:none}
+.rb-ask button{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer}
+.rb-ask button:disabled{opacity:.35;cursor:default}
+.rb-manual{padding:0}
+.rb-manual>summary{padding:14px 18px;cursor:pointer;font-weight:600;font-size:14px}
+.rb-manual>summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:16px}
+.rb-manual .rb-ctl{padding:0 18px 18px}
+.rb-out .rb-acts{margin-top:14px}
+@media (max-width:1000px){.rb-view{display:inline-block}.rb-log{height:380px}}
+@media print{.rb-left{display:none!important}}
 
 /* Command palette + toast */
 dialog#cmdk{width:min(560px,calc(100vw - 32px));margin:12vh auto auto;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
@@ -584,25 +633,40 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
 <section id="reports" aria-labelledby="reports-title">
   <div class="wrap">
     <div class="sh rv">
-      <div><span class="eyebrow">05 · Report builder</span><h2 id="reports-title">Ask the data <em>your own question</em></h2></div>
-      <p>A self-serve report builder on the same simulated dataset as the Lab. Pick a dataset, group it, filter it, and get a chart, a table and a CSV you can take with you.</p>
+      <div><span class="eyebrow">05 · Report builder</span><h2 id="reports-title">Ask the data <em>anything</em></h2></div>
+      <p>Self-serve reporting, the conversational way: ask in plain English and get the query, a chart, a table and a CSV. It runs on the same simulated dataset as the Lab.</p>
     </div>
     <div class="dash lab rb rv">
       <div class="dash-head">
-        <div><h3>Ad hoc report generator</h3><p>Mos Eisley Trading Co. data: 600 bookings rows, 16 pricing rows, 32 spaceports</p></div>
+        <div><h3>Ask the data</h3><p>Type a question. The assistant turns it into a report query and runs it on 600 bookings rows, 16 pricing rows and 32 territories.</p></div>
         <span class="sim">Simulated data</span>
       </div>
       <noscript><p class="disclaimer">Turn on JavaScript to build reports.</p></noscript>
-      <div class="rb-presets" aria-label="Quick reports" role="group">
-        <span class="rb-k">Quick reports</span>
-        <button type="button" data-preset="0">Quarterly bookings by planet</button>
-        <button type="button" data-preset="1">Forecast miss by month</button>
-        <button type="button" data-preset="2">Tatooine product mix</button>
-        <button type="button" data-preset="3">Price leakage by planet</button>
-        <button type="button" data-preset="4">Least-covered spaceports</button>
-      </div>
       <div class="rb-grid">
-        <form class="panel rb-ctl" id="rb-form" aria-label="Report settings" onsubmit="return false">
+        <div class="rb-left">
+          <section class="panel rb-chat" aria-label="Data assistant">
+            <div class="rb-chat-h">
+              <span class="rb-av" aria-hidden="true"><i></i><i></i><i></i></span>
+              <div><b>Data assistant</b><small>Scripted demo · runs in your browser · no AI model</small></div>
+              <span class="rb-conn" title="A pretend tool server: the queries run against the page’s own simulated data"><i aria-hidden="true"></i>mos-eisley-data · 1 tool</span>
+            </div>
+            <div class="rb-log" id="rb-log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+            <div class="rb-sugg" role="group" aria-label="Suggested questions">
+              <button type="button" data-q="Show quarterly bookings split by planet">Quarterly bookings by planet</button>
+              <button type="button" data-q="Where did we miss forecast, by month?">Forecast misses by month</button>
+              <button type="button" data-q="What's the product mix on Tatooine?">Product mix on Tatooine</button>
+              <button type="button" data-q="Break down price leakage by planet and step">Price leakage by planet</button>
+              <button type="button" data-q="Which 10 territories are least covered?">Least-covered territories</button>
+            </div>
+            <form class="rb-ask" id="rb-ask" autocomplete="off">
+              <label for="rb-q" class="sr-only">Ask a question about the data</label>
+              <input id="rb-q" type="text" maxlength="200" placeholder="Ask about bookings, pricing or coverage…" enterkeyhint="send">
+              <button type="submit" id="rb-send" aria-label="Send question"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </form>
+          </section>
+          <details class="panel rb-manual">
+            <summary>Edit the query by hand</summary>
+        <form class="rb-ctl" id="rb-form" aria-label="Report settings" onsubmit="return false">
           <fieldset class="rb-f"><legend>Dataset</legend>
             <div class="seg">
               <label><input type="radio" name="rb-ds" value="bookings" checked><span>Bookings</span></label>
@@ -625,12 +689,9 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
             <label class="rb-f"><span>Sort</span><select id="rb-sort"><option value="nat">Natural order</option><option value="desc">Highest first</option><option value="asc">Lowest first</option></select></label>
             <label class="rb-f"><span>Show</span><select id="rb-top"><option value="0">All rows</option><option value="5">Top 5</option><option value="10">Top 10</option></select></label>
           </div>
-          <div class="rb-acts">
-            <button type="button" class="rb-btn" id="rb-csv">Download CSV</button>
-            <button type="button" class="rb-btn" id="rb-link">Copy link</button>
-            <button type="button" class="rb-btn ghost" id="rb-reset">Reset</button>
-          </div>
         </form>
+          </details>
+        </div>
         <article class="panel rb-out" aria-labelledby="rb-title">
           <h4 id="rb-title">Report</h4>
           <p class="sub" id="rb-sub"></p>
@@ -639,9 +700,14 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
           <p class="insight" id="rb-ins"></p>
           <div class="tbl rb-tbl"><div class="tbl-wrap" id="rb-table"></div></div>
           <p class="rb-meta" id="rb-meta" aria-live="polite"></p>
+          <div class="rb-acts">
+            <button type="button" class="rb-btn" id="rb-csv">Download CSV</button>
+            <button type="button" class="rb-btn" id="rb-link">Copy link</button>
+            <button type="button" class="rb-btn ghost" id="rb-reset">Reset</button>
+          </div>
         </article>
       </div>
-      <p class="disclaimer">Every number here is invented. Star Wars and related names belong to their owners; this page isn’t affiliated with or endorsed by them.</p>
+      <p class="disclaimer">The assistant is a scripted demo: a rule-based parser written in JavaScript that runs in your browser. No AI model or server is involved. Every number here is invented. Star Wars and related names belong to their owners; this page isn’t affiliated with or endorsed by them.</p>
     </div>
   </div>
 </section>
@@ -1091,7 +1157,7 @@ const DIM={
   spaceport:{l:'Spaceport',k:r=>r.spaceport,n:k=>k}};
 const sum=(rs,f)=>rs.reduce((a,r)=>a+f(r),0);
 const withAct=rs=>rs.filter(r=>r.act!=null);
-const cr=v=>(v<0?'−':'')+fmtCr(Math.abs(v)),crS=v=>(v<0?'−':'+')+fmtCr(Math.abs(v));
+const z=v=>Math.abs(v)<.5,cr=v=>(v<0&&!z(v)?'−':'')+fmtCr(Math.abs(v)),crS=v=>(z(v)?'':v<0?'−':'+')+fmtCr(Math.abs(v));
 const pTick=v=>Math.round(v*100)+'%';
 let wts={};
 const leakOf=rs=>{const by={};rs.forEach(r=>(by[r.step]=by[r.step]||[]).push(r));
@@ -1135,7 +1201,7 @@ function paint(){
   const pl=$('rb-pl');pl.textContent='';Q.forEach(q=>chip(pl,'rb-p',q,NAME[q],S.pl.includes(q)));
   const pr=$('rb-pr');pr.textContent='';PROD.forEach((p,j)=>chip(pr,'rb-r',j,p,S.pr.includes(j)));
   $('rb-pr-f').hidden=S.ds!=='bookings';$('rb-time').hidden=S.ds==='coverage';
-  $('rb-from').value=S.from;$('rb-to').value=S.to;$('rb-sort').value=S.sort;$('rb-top').value=S.top;
+  $('rb-from').value=S.from;$('rb-to').value=S.to;$('rb-sort').value=S.sort;const tp=$('rb-top');tp.querySelectorAll('[data-x]').forEach(o=>o.remove());if(![0,5,10].includes(S.top)){const o=d.createElement('option');o.value=S.top;o.textContent='Top '+S.top;o.dataset.x='1';tp.append(o)}tp.value=S.top;
   $('rb-ms-note').hidden=!(S.cols&&S.ms.length>1);
 }
 function read(){
@@ -1212,7 +1278,7 @@ function insightRb(){
     s=`${m0.l} moved from ${m0.fmt(f.v)} in ${f.name} to ${m0.fmt(l.v)} in ${l.name} (${sgn(ch)})`+(hi===l?', ending on its high.':`. The peak was ${hi.name} at ${m0.fmt(hi.v)}.`)}
   else if(m0.add&&v.length>1){const t=v.reduce((a,x)=>a+x.v,0),sorted=v.slice().sort((x,y)=>y.v-x.v),top2=sorted.slice(0,2).reduce((a,x)=>a+x.v,0);
     s=`${hi.name} leads with ${m0.fmt(hi.v)}${t>0&&hi.v>0?', '+pct(hi.v/t,0)+' of the rows shown':''}.`+(v.length>2&&t>0?` The top two make up ${pct(top2/t,0)}.`:'')+(lo!==hi?` ${lo.name} is lowest at ${m0.fmt(lo.v)}.`:'')}
-  else s=v.length>1?`${hi.name} is highest at ${m0.fmt(hi.v)} and ${lo.name} is lowest at ${m0.fmt(lo.v)}.`:`${hi.name}: ${m0.fmt(hi.v)}.`;
+  else s=v.length>1?(S.sort==='asc'?`${lo.name} is lowest at ${m0.fmt(lo.v)}, against ${m0.fmt(hi.v)} for ${hi.name} at the top of this list.`:`${hi.name} is highest at ${m0.fmt(hi.v)} and ${lo.name} is lowest at ${m0.fmt(lo.v)}.`):`${hi.name}: ${m0.fmt(hi.v)}.`;
   insight('rb-ins',s);
 }
 const range=(lo,hi)=>{if(lo===hi){hi=lo+1}const raw=(hi-lo)/4,p=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/p,step=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p;
@@ -1263,12 +1329,95 @@ const dec=h=>{try{const p=new URLSearchParams(h.slice(8)),ds=p.get('ds');if(!DS[
   if(p.has('pl'))n.pl=p.get('pl').split('.').filter(q=>Q.includes(q));
   if(p.has('pr'))n.pr=p.get('pr').split('.').map(Number).filter(j=>j>=0&&j<PROD.length&&p.get('pr')!=='');
   const cl=v=>Math.max(0,Math.min(MALL-1,v|0));if(p.has('from'))n.from=cl(+p.get('from'));if(p.has('to'))n.to=cl(+p.get('to'));
-  if(['nat','asc','desc'].includes(p.get('sort')))n.sort=p.get('sort');if(['0','5','10'].includes(p.get('top')))n.top=+p.get('top');
+  if(['nat','asc','desc'].includes(p.get('sort')))n.sort=p.get('sort');if(/^\d{1,2}$/.test(p.get('top')||''))n.top=Math.min(32,+p.get('top'));
   S=n;return true}catch(e){return false}};
 const toastEl=d.getElementById('toast'),note=m=>{if(!toastEl)return;toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(note.t);note.t=setTimeout(()=>toastEl.classList.remove('on'),2400)};
 const pressed=k=>rb.querySelectorAll('[data-preset]').forEach(bt=>bt.setAttribute('aria-pressed',String(+bt.dataset.preset===k)));
 const go=()=>{paint();render()};
 $('rb-form').addEventListener('change',()=>{read();pressed(-1);go()});
+/* ---------- Data assistant: a scripted, rule-based parser (no AI model, no network) ---------- */
+const logEl=$('rb-log'),askF=$('rb-ask'),qIn=$('rb-q'),sendB=$('rb-send'),still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PLW={coruscant:'Core',naboo:'Inner',bespin:'Mid',tatooine:'Outer'};
+const PRW=[/kyber|crystal/,/hyperdrive/,/droid|astromech/,/x-?wings?/,/milk/];
+const DIMRX={month:/\bmonth(ly|s)?\b|\btrend\b|over time/,quarter:/\bquarter(ly|s)?\b/,year:/\bby year\b|\byearly\b|\bannual(ly)?\b/,
+  planet:/\bplanets?\b|\bregions?\b/,product:/\bproducts?\b|\bmix\b/,step:/\bsteps?\b|\bcomponents?\b|\bdrivers?\b/,status:/\bstatus\b/,spaceport:/\bspaceports?\b|\bterritor(y|ies)\b/};
+function parse(raw){
+  const t=raw.toLowerCase().replace(/[’']/g,"'"),n=base(),notes=[];let hit=false,tt=t;
+  const tm=(rx,a,b)=>{if(rx.test(tt)){n.from=a;n.to=b;tt=tt.replace(rx,' ');return true}return false};
+  const timeSet=tm(/\b(next|upcoming|coming)\s*(6|six)?\s*months?\b|\boutlook\b|\bfuture\b/,M,MALL-1)
+    ||tm(/\b(last|past)\s*(24|twenty-four)\s*months?\b|\b(two|2|both)\s*years\b|\ball\s*(time|months|history)\b/,0,M-1)
+    ||tm(/\b(last|past)\s*(12|twelve)\s*months?\b|\b(last|past|this)\s*year\b|\byear\s*2\b|\by2\b/,12,M-1)
+    ||tm(/\byear\s*1\b|\by1\b|\bfirst\s*year\b/,0,11);
+  tt=tt.replace(/\b(last|past|next)\s*\d+\s*months?\b/g,' ');
+  if(/\b(pric|leak|discount|commission|freight|pocket|waterfall|margin)/.test(t)){n.ds='pricing';hit=true}
+  else if(/\b(cover|reps?\b|rep-days|territor|spaceport|pipeline|capacity)/.test(t)){n.ds='coverage';hit=true}
+  else if(/\b(book|revenue|sales|sell|sold|forecast|miss|variance|beat|share|mix|trend|growth)/.test(t))hit=true;
+  const ds=DS[n.ds];Object.assign(n,{rows:ds.def.rows,cols:'',ms:ds.def.ms.slice()});
+  const pls=Object.keys(PLW).filter(k=>t.includes(k)).map(k=>PLW[k]);if(pls.length){n.pl=pls;hit=true}
+  if(n.ds==='bookings'){const prs=PRW.map((rx,j)=>rx.test(t)?j:-1).filter(j=>j>=0);if(prs.length){n.pr=prs;hit=true}}
+  const found=ds.dims.map(k=>{const m=tt.match(DIMRX[k]);return m?{k,i:m.index}:null}).filter(Boolean).sort((a,b)=>a.i-b.i).map(x=>x.k);
+  if(found.length){hit=true;n.rows=found[0];n.cols=found.slice(1).find(k=>!(DIM[k].time&&DIM[n.rows].time))||''}
+  if(n.pl.length===1&&n.rows==='planet')n.rows={bookings:'product',pricing:'step',coverage:'spaceport'}[n.ds];
+  if(n.cols==='planet'&&n.pl.length===1)n.cols='';
+  if(n.ds==='bookings'){
+    if(n.from>=M){n.ms=['fc'];notes.push('Actuals stop at '+MON[M-1]+', so this is forecast only.')}
+    else if(/\b(miss|variance|vs\.?\s*forecast|versus forecast|against forecast|beat|accuracy|error|plan\b|target)/.test(t))n.ms=['varp','vr'];
+    else if(/\b(share|mix)\b/.test(t))n.ms=['act','share'];
+    else if(/\bforecast/.test(t))n.ms=['act','fc'];
+    else n.ms=['act'];
+    if(!timeSet&&DIM[n.rows].time){n.from=0;n.to=M-1}
+  }else if(n.ds==='pricing'){n.ms=/\bpocket/.test(t)?['pocket','leak']:['leak','pocket'];if(n.ms[0]==='pocket'&&n.rows==='step'){n.rows='planet';n.cols=''}}
+  else n.ms=/\b(under|least|worst|gap|thin|lowest|weak)/.test(t)?['ratio','opp']:/\bunder/.test(t)?['under','opp']:['opp','ratio','under'];
+  const isTime=DIM[n.rows].time,asc=/\b(bottom|lowest|least|worst|smallest|weakest|under)/.test(t),desc=/\b(top|highest|biggest|best|most|largest|strongest)\b/.test(t);
+  n.sort=isTime&&!asc&&!desc?'nat':asc?'asc':'desc';
+  if(n.ms[0]==='varp'&&!isTime&&/\b(miss|worst)/.test(t))n.sort='asc';
+  const num=tt.match(/\b(\d{1,2})\b/);
+  if(num&&n.sort!=='nat'&&+num[1]>0)n.top=Math.min(32,+num[1]);
+  const help=/\b(help|what can you|how do|example|hello|hi|hey)\b/.test(t)&&!hit;
+  return{n,hit:hit||timeSet,help,notes};
+}
+const pretty=n=>{const o={dataset:n.ds,rows:n.rows};if(n.cols)o.split_by=n.cols;o.measures=n.ms;
+  const f={};if(n.pl.length<Q.length)f.planet=n.pl.map(q=>NAME[q]);if(n.ds==='bookings'&&n.pr.length<PROD.length)f.product=n.pr.map(j=>PROD[j]);
+  if(n.ds!=='coverage')f.months=[MON[Math.min(n.from,n.to)],MON[Math.max(n.from,n.to)]];if(Object.keys(f).length)o.filters=f;
+  o.sort={nat:'natural',desc:'descending',asc:'ascending'}[n.sort];if(n.top)o.limit=n.top;return JSON.stringify(o,null,2)};
+const msg=(cls,who)=>{const m=d.createElement('div');m.className='rb-msg '+cls;if(who){const w=d.createElement('span');w.className='rb-who';w.textContent=who;m.append(w)}logEl.append(m);return m};
+const scrollLog=()=>{logEl.scrollTop=logEl.scrollHeight};
+const typeOut=(p,text,done,fast)=>{if(fast||still()){p.textContent=text;scrollLog();done();return}
+  const words=text.split(' ');let i=0;p.classList.add('rb-cur');
+  const step=()=>{p.textContent=words.slice(0,++i).join(' ');scrollLog();if(i<words.length)setTimeout(step,18+Math.random()*30);else{p.classList.remove('rb-cur');done()}};step()};
+let busy=false;
+function ask(q,instant){
+  q=q.trim().slice(0,200);if(!q||busy)return;busy=true;sendB.disabled=true;logEl.setAttribute('aria-busy','true');
+  const me=msg('me');const mp=d.createElement('p');mp.textContent=q;me.append(mp);
+  const ai=msg('ai','Data assistant'),{n,hit,help,notes}=parse(q),out=d.createElement('p');
+  const finish=()=>{busy=false;sendB.disabled=false;logEl.setAttribute('aria-busy','false');scrollLog()};
+  if(help||!hit){ai.append(out);
+    typeOut(out,help?"I turn questions about Mos Eisley Trading Co. into report queries. Ask about bookings (by planet, product, month or quarter), forecast misses, price leakage, or sales coverage by territory. You can name a planet, like Tatooine, or a time range, like \"last 12 months\".":"I couldn't match that to the data I can see. I know bookings and forecast, pricing leakage, and sales coverage. Try one of the suggestions below, or something like \"bookings by product on Naboo\".",finish,instant);
+    scrollLog();return}
+  const tool=d.createElement('div');tool.className='rb-tool';tool.dataset.state='run';
+  const det=d.createElement('details'),sm=d.createElement('summary'),pre=d.createElement('pre');
+  const ti=d.createElement('span');ti.className='rb-ti';ti.setAttribute('aria-hidden','true');
+  const tn=d.createElement('span');tn.className='rb-tn';tn.textContent='query_report';
+  const ts=d.createElement('span');ts.className='rb-ts';ts.textContent='mos-eisley-data';
+  const st=d.createElement('span');st.className='rb-st';st.textContent='Running…';
+  sm.append(ti,tn,ts,st);pre.textContent=pretty(n);det.append(sm,pre);tool.append(det);ai.append(tool);scrollLog();
+  setTimeout(()=>{
+    const t0=performance.now();S=n;paint();render();const ms=Math.max(1,Math.round(performance.now()-t0));
+    tool.dataset.state='done';st.textContent=OUT.g.length?`✓ ${OUT.rows.length} records → ${OUT.g.length} row${OUT.g.length>1?"s":""} · ${ms} ms`:'✓ 0 rows';
+    const ins=$('rb-ins').hidden?'':$('rb-ins').textContent.replace(/^Insight/,'');
+    const lead=OUT.g.length?`Here’s ${$('rb-title').textContent.charAt(0).toLowerCase()+$('rb-title').textContent.slice(1)} (${$('rb-sub').textContent.replace(/ · simulated$/,'').replace(/^\w+ · /,'')}).`:'Nothing matched those filters, so the report is empty. Try a wider range or another planet.';
+    ai.append(out);
+    typeOut(out,[lead,ins].concat(notes).filter(Boolean).join(' '),()=>{
+      if(innerWidth<1000){const b=d.createElement('button');b.type='button';b.className='rb-view';b.textContent='View report ↓';
+        b.addEventListener('click',()=>rb.querySelector('.rb-out').scrollIntoView({behavior:still()?'auto':'smooth',block:'start'}));ai.append(b)}
+      finish()},instant);
+  },instant||still()?0:550+Math.random()*350);
+}
+askF.addEventListener('submit',e=>{e.preventDefault();const q=qIn.value;qIn.value='';ask(q)});
+rb.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
+const hello=msg('ai','Data assistant'),hp=d.createElement('p');
+hp.textContent='Ask me about Mos Eisley Trading Co.: bookings, forecast misses, price leakage or sales coverage. I turn your question into a query, run it on the simulated data, and draw the report. I’m a scripted demo, not an AI model, so plain questions work best.';hello.append(hp);
+
 rb.querySelectorAll('[data-preset]').forEach(bt=>{bt.setAttribute('aria-pressed','false');bt.addEventListener('click',()=>{const k=+bt.dataset.preset;S=Object.assign(base(),PRESETS[k]);pressed(k);go();if(innerWidth<1000)rb.querySelector('.rb-out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})});
 $('rb-reset').addEventListener('click',()=>{S=base();pressed(-1);go();note('Report reset')});
 $('rb-link').addEventListener('click',()=>{const url=location.href.split('#')[0]+enc();history.replaceState(null,'',enc());
@@ -1280,7 +1429,7 @@ $('rb-csv').addEventListener('click',()=>{if(!OUT||!OUT.csv){note('Nothing to ex
 const fromHash=()=>{if(location.hash.startsWith('#report=')&&dec(location.hash)){pressed(-1);go();rb.scrollIntoView()}};
 addEventListener('hashchange',fromHash);
 if(location.hash.startsWith('#report=')&&dec(location.hash))pressed(-1);
-go();if(location.hash.startsWith('#report='))requestAnimationFrame(()=>rb.scrollIntoView());
+go();if(location.hash.startsWith('#report='))requestAnimationFrame(()=>rb.scrollIntoView());else ask('Show actual bookings by planet for the last 12 months',true);
 let rw=0;new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(w&&w!==rw){rw=w;drawChart()}}).observe($('rb-viz'));
 })();
 
