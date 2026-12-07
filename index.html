@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a0c0e" media="(prefers-color-scheme: dark)">
 <title>Jorge Antunez | Finance BI &amp; GTM Analytics</title>
-<meta name="description" content="Finance BI Director focused on pricing strategy, GTM analytics, and technical execution. Atlanta, GA.">
+<meta name="description" content="Finance BI Director bridging finance and sales: forecasting, pricing strategy, GTM analytics, and technical execution. Atlanta, GA.">
 <meta property="og:title" content="Jorge Antunez | Finance BI &amp; GTM Analytics">
 <meta property="og:description" content="Financial rigor, GTM analytics, and technical execution.">
 <meta property="og:url" content="https://jorgeantunez.github.io/">
@@ -148,7 +148,12 @@ h2 em{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;color:var(-
 .bento .card:nth-child(2){grid-column:span 2}
 .bento .card:nth-child(3){grid-column:span 2}
 .bento .card:nth-child(4){grid-column:span 4}
-.tag{font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.bento .card:nth-child(5),.bento .card:nth-child(6){grid-column:span 3}
+.tag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font:600 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.aud{padding:3px 8px;border:1px solid var(--line);border-radius:999px;font:600 10.5px var(--mono);letter-spacing:.06em;color:var(--mute)}
+.lens{display:inline-block;margin:0 8px 2px 0;padding:2px 8px;border-radius:999px;font:700 10.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+.lens.fin{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.lens.gtm{color:var(--amber);background:color-mix(in srgb,var(--amber) 14%,transparent)}
 .bento h3{font:800 clamp(22px,2.2vw,30px)/1.15 var(--sans);letter-spacing:-.03em;margin:14px 0 12px}
 .bento p{margin:0;color:var(--mute);font-size:16px}
 .bento .more{margin-top:auto;padding-top:24px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--accent);text-decoration:none}
@@ -451,9 +456,9 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
 <section class="hero" aria-labelledby="hero-title">
   <canvas id="cone" aria-hidden="true"></canvas>
   <div class="wrap">
-    <p class="status fade" style="--d:.05s"><b aria-hidden="true"></b>Open to conversations about senior GTM, pricing, and finance analytics work</p>
+    <p class="status fade" style="--d:.05s"><b aria-hidden="true"></b>Open to conversations about senior finance, pricing, and GTM analytics work</p>
     <p class="eyebrow fade" style="--d:.15s">Finance BI · GTM Analytics · Pricing Strategy</p>
-    <h1 id="hero-title" data-split>I turn messy commercial data into decisions that <em class="grad">move revenue.</em></h1>
+    <h1 id="hero-title" data-split>I turn messy commercial data into decisions that <em class="grad">move revenue and protect margin.</em></h1>
     <p class="lede fade" style="--d:.9s"><strong>Finance BI Director in Atlanta</strong>, working at the intersection of financial rigor, go-to-market analytics, and hands-on technical execution.</p>
     <div class="btns fade" style="--d:1.05s">
       <a class="btn p mag" href="#cases">See the case studies <span class="arr" aria-hidden="true">→</span></a>
@@ -469,7 +474,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
   <div class="wrap">
     <div class="sh rv">
       <div><span class="eyebrow">01 · Impact</span><h2 id="impact-title">Impact in <em>numbers</em></h2></div>
-      <p>Outcomes from my work at Google Cloud and Equifax.</p>
+      <p>Outcomes for finance and for sales, from my work at Google Cloud and Equifax.</p>
     </div>
     <div class="impact">
       <div class="card spot mega rv">
@@ -478,16 +483,16 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
         <p>Delivered across territory redesign, compensation and sales-play redesign, and revenue forecasting.</p>
       </div>
       <div class="trio">
-        <div class="card spot stat rv" style="--d:.08s"><span class="num" data-to="79" data-pre="$" data-suf="M" aria-hidden="true">$79M</span><p><span class="sr-only">$79M: </span>Operational savings from a sales territory redesign at Google Cloud</p></div>
-        <div class="card spot stat rv" style="--d:.16s"><span class="num" data-to="13" data-pre="$" data-suf="M" aria-hidden="true">$13M</span><p><span class="sr-only">$13M: </span>Incremental bookings from a Cloud AI compensation and sales-play redesign</p></div>
-        <div class="card spot stat rv" style="--d:.24s"><span class="num" data-to="20" data-pre="$" data-suf="M" aria-hidden="true">$20M</span><p><span class="sr-only">$20M: </span>Revenue protected by shifting pricing and margin toward FICO products at Equifax</p></div>
+        <div class="card spot stat rv" style="--d:.08s"><span class="num" data-to="79" data-pre="$" data-suf="M" aria-hidden="true">$79M</span><p><span class="lens gtm">Sales</span><span class="sr-only">$79M: </span>Operational savings from a sales territory redesign at Google Cloud</p></div>
+        <div class="card spot stat rv" style="--d:.16s"><span class="num" data-to="25" data-pre="$" data-suf="M" aria-hidden="true">$25M</span><p><span class="lens fin">Finance</span><span class="sr-only">$25M: </span>Pricing leakage and unbilled usage prevented by a pricing-to-contract validation engine</p></div>
+        <div class="card spot stat rv" style="--d:.24s"><span class="num" data-to="20" data-pre="$" data-suf="M" aria-hidden="true">$20M</span><p><span class="lens fin">Finance</span><span class="sr-only">$20M: </span>Revenue protected by shifting pricing and margin toward FICO products at Equifax</p></div>
       </div>
     </div>
     <div class="minis">
-      <div class="card spot mini rv"><span class="num" data-to="12" data-suf="%" aria-hidden="true">12%</span><p><span class="sr-only">12%: </span>Forecast accuracy improvement from weekly AI forecast benchmarking</p></div>
-      <div class="card spot mini rv" style="--d:.08s"><span class="num" data-to="1500" aria-hidden="true">1,500</span><p><span class="sr-only">1,500: </span>Sellers using the customer 360 semantic layer directly</p></div>
-      <div class="card spot mini rv" style="--d:.16s"><span class="num" data-to="30" data-suf="%" aria-hidden="true">30%</span><p><span class="sr-only">30%: </span>Shorter month-end close from one of Equifax’s first agentic finance workflows</p></div>
-      <div class="card spot mini rv" style="--d:.24s"><span class="num" data-to="25" data-pre="$" data-suf="M" aria-hidden="true">$25M</span><p><span class="sr-only">$25M: </span>Pricing leakage and unbilled usage prevented by a pricing-to-contract validation engine</p></div>
+      <div class="card spot mini rv"><span class="num" data-to="12" data-suf="%" aria-hidden="true">12%</span><p><span class="lens fin">Finance</span><span class="sr-only">12%: </span>Forecast accuracy improvement from weekly AI forecast benchmarking</p></div>
+      <div class="card spot mini rv" style="--d:.08s"><span class="num" data-to="30" data-suf="%" aria-hidden="true">30%</span><p><span class="lens fin">Finance</span><span class="sr-only">30%: </span>Shorter month-end close from one of Equifax’s first agentic finance workflows</p></div>
+      <div class="card spot mini rv" style="--d:.16s"><span class="num" data-to="13" data-pre="$" data-suf="M" aria-hidden="true">$13M</span><p><span class="lens gtm">Sales</span><span class="sr-only">$13M: </span>Incremental bookings from a Cloud AI compensation and sales-play redesign</p></div>
+      <div class="card spot mini rv" style="--d:.24s"><span class="num" data-to="1500" aria-hidden="true">1,500</span><p><span class="lens gtm">Sales</span><span class="sr-only">1,500: </span>Sellers using the customer 360 semantic layer directly</p></div>
     </div>
   </div>
 </section>
@@ -495,19 +500,25 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
 <section id="work" aria-labelledby="work-title">
   <div class="wrap">
     <div class="sh rv">
-      <div><span class="eyebrow">02 · Selected work</span><h2 id="work-title">Data products that <em>sellers</em> actually use</h2></div>
+      <div><span class="eyebrow">02 · Selected work</span><h2 id="work-title">Built for <em>finance</em>, trusted by the field</h2></div>
     </div>
     <div class="bento">
-      <article class="card spot rv"><span class="glyph" aria-hidden="true">4D</span><div class="tag">Pricing strategy</div><h3>Four-dimensional pricing GTM model</h3>
+      <article class="card spot rv"><span class="glyph" aria-hidden="true">4D</span><div class="tag">Pricing strategy<span class="aud">Finance + Sales</span></div><h3>Four-dimensional pricing GTM model</h3>
         <p>A pricing framework that evaluates every deal across use case, reseller, product, and vertical, so pricing decisions reflect where margin is actually earned.</p>
         <a class="more" href="#cs-pricing">Read the case study <span class="arr" aria-hidden="true">→</span></a></article>
-      <article class="card spot rv" style="--d:.08s"><span class="glyph" aria-hidden="true">360</span><div class="tag">Data architecture</div><h3>Customer 360 semantic layer</h3>
+      <article class="card spot rv" style="--d:.08s"><span class="glyph" aria-hidden="true">AI</span><div class="tag">Forecasting<span class="aud">Finance + GTM leadership</span></div><h3>Weekly AI forecast benchmarks</h3>
+        <p>AI-driven forecast models benchmarked every week, with post-mortems against actuals that sharpen each cycle. Anchored by the weekly forecasting meeting I run with finance and GTM leadership.</p>
+        <a class="more" href="#cs-forecast">Read the case study <span class="arr" aria-hidden="true">→</span></a></article>
+      <article class="card spot rv"><span class="glyph" aria-hidden="true">Σ</span><div class="tag">Finance automation<span class="aud">Finance</span></div><h3>Agentic month-end close</h3>
+        <p>One of Equifax’s first agentic finance workflows, built for finance leadership and aimed at the month-end close.</p>
+        <p class="meta">30% shorter month-end close</p></article>
+      <article class="card spot rv" style="--d:.08s"><span class="glyph" aria-hidden="true">360</span><div class="tag">Data architecture<span class="aud">Sales</span></div><h3>Customer 360 semantic layer</h3>
         <p>Custom BigQuery SQL joining operational systems, Salesforce, and billing data into one trusted layer. It feeds seller dashboards and weekly AI-driven recommendations to the sales team.</p>
         <a class="more" href="#cs-c360">Read the case study <span class="arr" aria-hidden="true">→</span></a></article>
-      <article class="card spot rv"><span class="glyph" aria-hidden="true">AI</span><div class="tag">Forecasting</div><h3>Weekly AI forecast benchmarks</h3>
-        <p>AI-driven forecast models benchmarked every week, with post-mortems against actuals that sharpen each cycle. Anchored by a weekly forecasting meeting with stakeholders.</p>
-        <a class="more" href="#cs-forecast">Read the case study <span class="arr" aria-hidden="true">→</span></a></article>
-      <article class="card spot rv" style="--d:.08s"><span class="glyph" aria-hidden="true">GTM</span><div class="tag">Sales strategy</div><h3>Territory and compensation redesign</h3>
+      <article class="card spot rv"><span class="glyph" aria-hidden="true">✓</span><div class="tag">Revenue assurance<span class="aud">Finance</span></div><h3>Pricing-to-contract validation</h3>
+        <p>A validation engine that checks pricing against contracts, catching leakage and unbilled usage before it costs revenue.</p>
+        <p class="meta">$25M leakage and unbilled usage prevented</p></article>
+      <article class="card spot rv" style="--d:.08s"><span class="glyph" aria-hidden="true">GTM</span><div class="tag">Sales strategy<span class="aud">Sales</span></div><h3>Territory and compensation redesign</h3>
         <p>Redesigned how Google Cloud covered accounts and paid for Cloud AI sales plays, with measurable savings and bookings lift.</p>
         <p class="meta">$79M operational savings · $13M incremental bookings</p></article>
     </div>
@@ -571,7 +582,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
     </div>
     <div class="dash lab rv">
       <div class="dash-head">
-        <div><h3>Mos Eisley Trading Co. · Business review</h3><p>Kyber crystals, droids and starship parts, from Coruscant to Tatooine</p></div>
+        <div><h3>Mos Eisley Trading Co. · Finance &amp; sales review</h3><p>Kyber crystals, droids and starship parts, from Coruscant to Tatooine</p></div>
         <span class="sim">Simulated data</span>
       </div>
       <form class="filters" aria-label="Dashboard filters" onsubmit="return false">
@@ -739,8 +750,8 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
   </div>
   <div class="mq alt rv">
     <div class="mq-track">
-      <ul><li class="chip">Revenue forecasting</li><li class="chip">Pricing strategy</li><li class="chip">GTM analytics</li><li class="chip">Unit economics</li><li class="chip">Financial modeling</li><li class="chip">P&amp;L management</li><li class="chip">Territory &amp; capacity planning</li><li class="chip">Sales compensation</li><li class="chip">Claude for daily workflow and rapid POCs</li></ul>
-      <ul aria-hidden="true"><li class="chip">Revenue forecasting</li><li class="chip">Pricing strategy</li><li class="chip">GTM analytics</li><li class="chip">Unit economics</li><li class="chip">Financial modeling</li><li class="chip">P&amp;L management</li><li class="chip">Territory &amp; capacity planning</li><li class="chip">Sales compensation</li><li class="chip">Claude for daily workflow and rapid POCs</li></ul>
+      <ul><li class="chip">Revenue forecasting</li><li class="chip">Pricing strategy</li><li class="chip">GTM analytics</li><li class="chip">Unit economics</li><li class="chip">Financial modeling</li><li class="chip">P&amp;L management</li><li class="chip">Variance analysis</li><li class="chip">Agentic finance workflows</li><li class="chip">Territory &amp; capacity planning</li><li class="chip">Sales compensation</li><li class="chip">Claude for daily workflow and rapid POCs</li></ul>
+      <ul aria-hidden="true"><li class="chip">Revenue forecasting</li><li class="chip">Pricing strategy</li><li class="chip">GTM analytics</li><li class="chip">Unit economics</li><li class="chip">Financial modeling</li><li class="chip">P&amp;L management</li><li class="chip">Variance analysis</li><li class="chip">Agentic finance workflows</li><li class="chip">Territory &amp; capacity planning</li><li class="chip">Sales compensation</li><li class="chip">Claude for daily workflow and rapid POCs</li></ul>
     </div>
   </div>
   <div class="wrap"><p class="certs rv">Certified: Cloud Digital Leader · Associate Data Practitioner · Tableau Desktop Certified Professional. Languages: English, Spanish.</p></div>
@@ -750,7 +761,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
   <div class="wrap">
     <span class="eyebrow rv">08 · Contact</span>
     <h2 class="cta rv" id="contact-title">Let’s <em class="grad">talk.</em></h2>
-    <p class="rv">Open to conversations about senior GTM, pricing, and finance analytics work.</p>
+    <p class="rv">Open to conversations about senior finance, pricing, and GTM analytics work.</p>
     <div class="btns rv">
       <a class="btn p mag" id="email-link" href="mailto:YOUR-EMAIL@example.com">Email me <span class="arr" aria-hidden="true">→</span></a>
       <button class="btn s mag" type="button" data-copy hidden>Copy email</button>
