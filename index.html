@@ -304,14 +304,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 /* Report builder */
 .rb [hidden]{display:none!important}
 html:not(.js) .rb-grid{display:none}
-.rb-presets,.rb-ctl{display:none}
-.js .rb-presets{display:flex}.js .rb-ctl{display:flex}
-.rb-presets{flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
-.rb-k{font:700 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-right:4px}
-.rb-presets button,.rb-btn{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 13px var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
-.rb-presets button:hover,.rb-btn:hover{border-color:var(--ink)}
-.rb-presets button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.rb-presets button:focus-visible,.rb-btn:focus-visible,.rb select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.rb-ctl{display:none}.js .rb-ctl{display:flex}
+.rb-btn{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 13px var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
+.rb-btn:hover{border-color:var(--ink)}
+.rb-btn:focus-visible,.rb select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .rb-grid{display:grid;grid-template-columns:370px minmax(0,1fr);gap:14px;align-items:start}
 .rb-ctl{flex-direction:column;gap:16px}
 .rb-f{display:block;margin:0;padding:0;border:0;min-width:0}
@@ -334,24 +330,24 @@ html:not(.js) .rb-grid{display:none}
 .rb-meta{margin:10px 0 0;font-size:12px;color:var(--mute)}
 .rb-empty{padding:40px 0;color:var(--mute);text-align:center}
 @media (max-width:1000px){.rb-grid{grid-template-columns:minmax(0,1fr)}}
-@media print{.rb-presets,.rb-ctl{display:none!important}.rb-grid{display:block}}
+@media print{.rb-ctl{display:none!important}.rb-grid{display:block}}
 
 .rb-left{display:flex;flex-direction:column;gap:14px;min-width:0}
 .rb-chat{display:flex;flex-direction:column;padding:0;overflow:hidden}
-.rb-chat-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:14px 16px;border-bottom:1px solid var(--line)}
-.rb-chat-h>div{flex:1 1 150px;min-width:0}
-.rb-chat-h b{display:block;font-size:14px}.rb-chat-h small{display:block;font-size:12px;color:var(--mute)}
+.rb-chat-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.rb-chat-h>div{flex:1;min-width:0}
+.rb-chat-h b{display:block;font-size:14px}.rb-chat-h small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute)}
+.rb-chat-h small i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--up)}
+.rb-new{flex:none;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 12.5px var(--sans);cursor:pointer}
+.rb-new:hover{border-color:var(--ink)}.rb-new:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .rb-av{flex:none;display:flex;align-items:flex-end;justify-content:center;gap:2px;width:30px;height:30px;padding:7px;border-radius:9px;background:var(--c1)}
 .rb-av i{width:4px;border-radius:2px;background:#fff}.rb-av i:nth-child(1){height:7px}.rb-av i:nth-child(2){height:12px}.rb-av i:nth-child(3){height:16px}
-.rb-conn{margin-left:auto;display:flex;align-items:center;gap:6px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;font:600 11px var(--mono);color:var(--mute);white-space:nowrap}
-.rb-conn i{width:7px;height:7px;border-radius:50%;background:var(--up)}
 .rb-log{height:430px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
 .rb-log:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
 .rb-msg{font-size:14px;line-height:1.55;overflow-wrap:anywhere}
 .rb-msg p{margin:0}
 .rb-msg.me{align-self:flex-end;max-width:85%;padding:9px 14px;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .rb-msg.ai{max-width:100%}
-.rb-who{display:block;margin-bottom:4px;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .rb-tool{margin:2px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);font:12px/1.4 var(--mono)}
 .rb-tool summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:8px 10px;cursor:pointer;list-style:none}
 .rb-tool summary::-webkit-details-marker{display:none}
@@ -368,7 +364,8 @@ html:not(.js) .rb-grid{display:none}
 .rb-tool pre{margin:0;padding:10px 12px;border-top:1px solid var(--line);overflow-x:auto;color:var(--mute);white-space:pre;font:12px/1.5 var(--mono)}
 .rb-cur::after{content:'▍';margin-left:1px;color:var(--accent)}
 .rb-view{display:none;margin-top:8px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:600 13px var(--sans);cursor:pointer}
-.rb-sugg{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 10px;border-top:1px solid var(--line);scrollbar-width:thin}
+.rb-sugg{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 10px;border-top:1px solid var(--line);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.rb-sugg::-webkit-scrollbar{display:none}
 .rb-sugg button{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:600 12.5px var(--sans);cursor:pointer}
 .rb-sugg button:hover{border-color:var(--ink)}
 .rb-sugg button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -647,8 +644,8 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
           <section class="panel rb-chat" aria-label="Data assistant">
             <div class="rb-chat-h">
               <span class="rb-av" aria-hidden="true"><i></i><i></i><i></i></span>
-              <div><b>Data assistant</b><small>Scripted demo · runs in your browser · no AI model</small></div>
-              <span class="rb-conn" title="A pretend tool server: the queries run against the page’s own simulated data"><i aria-hidden="true"></i>mos-eisley-data · 1 tool</span>
+              <div><b>Data assistant</b><small><i aria-hidden="true"></i>mos-eisley-data · scripted demo</small></div>
+              <button type="button" class="rb-new" id="rb-new">New chat</button>
             </div>
             <div class="rb-log" id="rb-log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
             <div class="rb-sugg" role="group" aria-label="Suggested questions">
@@ -1178,12 +1175,6 @@ const DS={
         ratio:{l:'Rep-days per $1M of pipeline',f:rs=>{const o=sum(rs,r=>r.opp);return o?sum(rs,r=>r.cov)/o:null},fmt:v=>v.toFixed(2),tick:v=>v.toFixed(1)},
         n:{l:'Spaceports',add:1,f:rs=>rs.length,fmt:v=>String(v),tick:v=>String(Math.round(v))},
         under:{l:'Under-covered spaceports',add:1,f:rs=>sum(rs,r=>r.status),fmt:v=>String(v),tick:v=>String(Math.round(v))}}}};
-const PRESETS=[
-  {ds:'bookings',rows:'quarter',cols:'planet',ms:['act'],from:0,to:M-1,sort:'nat',top:0},
-  {ds:'bookings',rows:'month',cols:'',ms:['varp','vr'],from:0,to:M-1,sort:'nat',top:0},
-  {ds:'bookings',rows:'product',cols:'',ms:['act','share'],pl:['Outer'],sort:'desc',top:0},
-  {ds:'pricing',rows:'planet',cols:'step',ms:['leak'],sort:'nat',top:0},
-  {ds:'coverage',rows:'spaceport',cols:'',ms:['ratio','opp'],sort:'asc',top:10}];
 const base=()=>({ds:'bookings',rows:'planet',cols:'',ms:['act','varp'],pl:Q.slice(),pr:PROD.map((_,j)=>j),from:12,to:M-1,sort:'desc',top:0});
 let S=base();
 
@@ -1320,7 +1311,7 @@ function drawChart(){
     (x,y)=>Math.floor(y/rh));
 }
 
-/* ---------- Share links, CSV, presets ---------- */
+/* ---------- Share links, CSV, reset ---------- */
 const enc=()=>'#report='+new URLSearchParams({ds:S.ds,rows:S.rows,cols:S.cols,ms:S.ms.join('.'),pl:S.pl.join('.'),pr:S.pr.join('.'),from:S.from,to:S.to,sort:S.sort,top:S.top}).toString();
 const dec=h=>{try{const p=new URLSearchParams(h.slice(8)),ds=p.get('ds');if(!DS[ds])return false;const n=base();n.ds=ds;
   const dims=DS[ds].dims,msk=Object.keys(DS[ds].ms);
@@ -1332,9 +1323,8 @@ const dec=h=>{try{const p=new URLSearchParams(h.slice(8)),ds=p.get('ds');if(!DS[
   if(['nat','asc','desc'].includes(p.get('sort')))n.sort=p.get('sort');if(/^\d{1,2}$/.test(p.get('top')||''))n.top=Math.min(32,+p.get('top'));
   S=n;return true}catch(e){return false}};
 const toastEl=d.getElementById('toast'),note=m=>{if(!toastEl)return;toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(note.t);note.t=setTimeout(()=>toastEl.classList.remove('on'),2400)};
-const pressed=k=>rb.querySelectorAll('[data-preset]').forEach(bt=>bt.setAttribute('aria-pressed',String(+bt.dataset.preset===k)));
 const go=()=>{paint();render()};
-$('rb-form').addEventListener('change',()=>{read();pressed(-1);go()});
+$('rb-form').addEventListener('change',()=>{read();go()});
 /* ---------- Data assistant: a scripted, rule-based parser (no AI model, no network) ---------- */
 const logEl=$('rb-log'),askF=$('rb-ask'),qIn=$('rb-q'),sendB=$('rb-send'),still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PLW={coruscant:'Core',naboo:'Inner',bespin:'Mid',tatooine:'Outer'};
@@ -1389,7 +1379,7 @@ let busy=false;
 function ask(q,instant){
   q=q.trim().slice(0,200);if(!q||busy)return;busy=true;sendB.disabled=true;logEl.setAttribute('aria-busy','true');
   const me=msg('me');const mp=d.createElement('p');mp.textContent=q;me.append(mp);
-  const ai=msg('ai','Data assistant'),{n,hit,help,notes}=parse(q),out=d.createElement('p');
+  const ai=msg('ai'),{n,hit,help,notes}=parse(q),out=d.createElement('p');
   const finish=()=>{busy=false;sendB.disabled=false;logEl.setAttribute('aria-busy','false');scrollLog()};
   if(help||!hit){ai.append(out);
     typeOut(out,help?"I turn questions about Mos Eisley Trading Co. into report queries. Ask about bookings (by planet, product, month or quarter), forecast misses, price leakage, or sales coverage by territory. You can name a planet, like Tatooine, or a time range, like \"last 12 months\".":"I couldn't match that to the data I can see. I know bookings and forecast, pricing leakage, and sales coverage. Try one of the suggestions below, or something like \"bookings by product on Naboo\".",finish,instant);
@@ -1405,7 +1395,8 @@ function ask(q,instant){
     const t0=performance.now();S=n;paint();render();const ms=Math.max(1,Math.round(performance.now()-t0));
     tool.dataset.state='done';st.textContent=OUT.g.length?`✓ ${OUT.rows.length} records → ${OUT.g.length} row${OUT.g.length>1?"s":""} · ${ms} ms`:'✓ 0 rows';
     const ins=$('rb-ins').hidden?'':$('rb-ins').textContent.replace(/^Insight/,'');
-    const lead=OUT.g.length?`Here’s ${$('rb-title').textContent.charAt(0).toLowerCase()+$('rb-title').textContent.slice(1)} (${$('rb-sub').textContent.replace(/ · simulated$/,'').replace(/^\w+ · /,'')}).`:'Nothing matched those filters, so the report is empty. Try a wider range or another planet.';
+    const span=n.ds==='coverage'?'':` for ${MON[Math.min(n.from,n.to)]} to ${MON[Math.max(n.from,n.to)]}`,where=n.pl.length<Q.length?' on '+n.pl.map(q=>NAME[q]).join(' and '):'';
+    const lead=OUT.g.length?`Here’s ${$('rb-title').textContent.charAt(0).toLowerCase()+$('rb-title').textContent.slice(1)}${where}${span}.`:'Nothing matched those filters. Try a wider range or another planet.';
     ai.append(out);
     typeOut(out,[lead,ins].concat(notes).filter(Boolean).join(' '),()=>{
       if(innerWidth<1000){const b=d.createElement('button');b.type='button';b.className='rb-view';b.textContent='View report ↓';
@@ -1415,20 +1406,20 @@ function ask(q,instant){
 }
 askF.addEventListener('submit',e=>{e.preventDefault();const q=qIn.value;qIn.value='';ask(q)});
 rb.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.q)));
-const hello=msg('ai','Data assistant'),hp=d.createElement('p');
-hp.textContent='Ask me about Mos Eisley Trading Co.: bookings, forecast misses, price leakage or sales coverage. I turn your question into a query, run it on the simulated data, and draw the report. I’m a scripted demo, not an AI model, so plain questions work best.';hello.append(hp);
 
-rb.querySelectorAll('[data-preset]').forEach(bt=>{bt.setAttribute('aria-pressed','false');bt.addEventListener('click',()=>{const k=+bt.dataset.preset;S=Object.assign(base(),PRESETS[k]);pressed(k);go();if(innerWidth<1000)rb.querySelector('.rb-out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})});
-$('rb-reset').addEventListener('click',()=>{S=base();pressed(-1);go();note('Report reset')});
+const greet=()=>{const h=msg('ai'),p=d.createElement('p');p.textContent='Ask about bookings, forecast misses, price leakage or sales coverage. I’ll turn it into a query and build the report.';h.append(p)};greet();
+$('rb-new').addEventListener('click',()=>{if(busy)return;logEl.textContent='';greet();qIn.focus()});
+
+$('rb-reset').addEventListener('click',()=>{S=base();go();note('Report reset')});
 $('rb-link').addEventListener('click',()=>{const url=location.href.split('#')[0]+enc();history.replaceState(null,'',enc());
   (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>note('Link to this report copied'),()=>note('Link is in the address bar'))});
 $('rb-csv').addEventListener('click',()=>{if(!OUT||!OUT.csv){note('Nothing to export');return}
   const raw=v=>typeof v==='number'?String(Math.round(v*10000)/10000):v==null?'':'"'+String(v).replace(/"/g,'""')+'"';
   const csv=OUT.csv.map(r=>r.map(raw).join(',')).join('\n')+'\n';
   const a=d.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='mos-eisley-report.csv';d.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);note('CSV downloaded')});
-const fromHash=()=>{if(location.hash.startsWith('#report=')&&dec(location.hash)){pressed(-1);go();rb.scrollIntoView()}};
+const fromHash=()=>{if(location.hash.startsWith('#report=')&&dec(location.hash)){go();rb.scrollIntoView()}};
 addEventListener('hashchange',fromHash);
-if(location.hash.startsWith('#report=')&&dec(location.hash))pressed(-1);
+if(location.hash.startsWith('#report='))dec(location.hash);
 go();if(location.hash.startsWith('#report='))requestAnimationFrame(()=>rb.scrollIntoView());else ask('Show actual bookings by planet for the last 12 months',true);
 let rw=0;new ResizeObserver(es=>{const w=Math.round(es[0].contentRect.width);if(w&&w!==rw){rw=w;drawChart()}}).observe($('rb-viz'));
 })();
