@@ -190,6 +190,9 @@ h2 em{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;color:var(-
 .step p{margin:0;font-size:15px}
 .step+.step::after{content:"";position:absolute;left:-17px;top:36px;width:16px;height:2px;background:linear-gradient(90deg,var(--line),var(--accent))}
 .step.res{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 16%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.dims{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px;padding:0;list-style:none}
+.dims li{padding:10px 12px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:10px;background:var(--card);font-size:14px;text-align:center}
+.dims b{color:var(--accent)}
 .big{display:block;font:800 clamp(40px,4.4vw,60px)/1 var(--sans);letter-spacing:-.05em;color:var(--accent);margin:4px 0 8px}
 @media (max-width:980px){.js .cs{grid-template-columns:1fr}.cs-list{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -28px;padding:0 28px 4px}.cs-tab{flex:0 0 auto;min-width:220px}}
 @media (max-width:760px){.flow{grid-template-columns:1fr}.step+.step::after{left:36px;top:-17px;width:2px;height:16px;background:linear-gradient(180deg,var(--line),var(--accent))}.cs-panel{padding:24px}}
@@ -505,7 +508,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
     <div class="bento">
       <article class="card spot rv"><span class="glyph" aria-hidden="true">4D</span><div class="tag">Pricing strategy<span class="aud">Finance + Sales</span></div><h3>Four-dimensional pricing GTM model</h3>
         <p>A pricing framework that evaluates every deal across use case, reseller, product, and vertical, so pricing decisions reflect where margin is actually earned.</p>
-        </article>
+        <a class="more" href="#cs-4d">Read the case study <span class="arr" aria-hidden="true">→</span></a></article>
       <article class="card spot rv" style="--d:.08s"><span class="glyph" aria-hidden="true">AI</span><div class="tag">Forecasting<span class="aud">Finance + GTM leadership</span></div><h3>Weekly AI forecast benchmarks</h3>
         <p>AI-driven forecast models benchmarked every week, with post-mortems against actuals that sharpen each cycle. Anchored by the weekly forecasting meeting I run with finance and GTM leadership.</p>
         <a class="more" href="#cs-forecast">Read the case study <span class="arr" aria-hidden="true">→</span></a></article>
@@ -537,6 +540,7 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
         <button class="cs-tab" type="button"><span>01</span><b>Pricing-to-contract validation</b><small>Pricing &amp; revenue assurance</small></button>
         <button class="cs-tab" type="button"><span>02</span><b>Weekly forecast benchmarking</b><small>Forecasting</small></button>
         <button class="cs-tab" type="button"><span>03</span><b>Customer 360 semantic layer</b><small>Data architecture</small></button>
+        <button class="cs-tab" type="button"><span>04</span><b>Four-dimensional pricing model</b><small>Pricing strategy</small></button>
       </div>
       <div class="cs-panels">
         <article class="card spot cs-panel" id="cs-pricing">
@@ -567,6 +571,16 @@ dialog#cmdk[open]{animation:pop .22s var(--ease)}
             <div class="step"><h4>Problem</h4><p>Operational, Salesforce, and billing data lived in separate systems, so there was no single trusted view of each customer.</p></div>
             <div class="step"><h4>Approach</h4><p>Custom BigQuery SQL joining operational systems, Salesforce, and billing data into one semantic layer. It feeds seller dashboards and weekly AI-generated recommendations.</p></div>
             <div class="step res"><h4>Result</h4><span class="big" aria-hidden="true">1,500</span><p>Used directly by 1,500 sellers.</p></div>
+          </div>
+        </article>
+        <article class="card spot cs-panel" id="cs-4d">
+          <div class="cs-head">
+            <div><div class="tag">Pricing strategy</div><h3>Four-dimensional pricing model</h3><p class="ctx">Equifax · Finance BI Director</p></div>
+          </div>
+          <div class="flow">
+            <div class="step"><h4>Problem</h4><p>Pricing decisions needed to reflect where margin is actually earned, deal by deal.</p></div>
+            <div class="step"><h4>Approach</h4><p>A pricing GTM framework that evaluates every deal across four dimensions at once, instead of pricing on any one of them alone.</p></div>
+            <div class="step res"><h4>The model</h4><ul class="dims"><li><b>Use case</b></li><li><b>Reseller</b></li><li><b>Product</b></li><li><b>Vertical</b></li></ul><p>Every deal is evaluated on all four, so pricing follows margin.</p></div>
           </div>
         </article>
       </div>
